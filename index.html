@@ -336,7 +336,72 @@
                 <button class="tab-btn active" onclick="switchTab('music')">🎵 Music Jukebox</button>
                 <button class="tab-btn" onclick="switchTab('video')">🎥 Videos & YT</button>
             </div>
+<!-- Container to keep all your buttons side-by-side, UwU! :3 -->
+<div class="button-row">
+    <!-- Example of your existing page buttons -->
+    <button class="page-btn">Home :3</button>
+    <button class="page-btn">Gallery OwO</button>
 
+    <!-- Your new Dark Mode Toggle Button! -->
+    <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode :3</button>
+</div>
+
+<!-- All the CSS Styling for the layout and themes :3 -->
+<style>
+/* Default Light Theme */
+body {
+    background-color: #fff0f5;
+    color: #333333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Theme Colors, OwO! */
+body.dark-mode {
+    background-color: #1a1118;
+    color: #ffb6c1;
+}
+
+/* Side-by-side flex layout for buttons */
+.button-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Cute styling for all your buttons */
+.page-btn, #theme-toggle {
+    background-color: #ffb6c1;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+    transition: transform 0.2s;
+    color: #333333;
+}
+
+.page-btn:hover, #theme-toggle:hover {
+    transform: scale(1.05);
+}
+</style>
+
+<!-- The JavaScript that makes the dark mode magic happen :3 -->
+<script>
+function toggleDarkMode() {
+    const body = document.body;
+    body.classList.toggle('dark-mode');
+    
+    const button = document.getElementById('theme-toggle');
+    if (body.classList.contains('dark-mode')) {
+        button.innerHTML = '☀️ Light Mode :3';
+    } else {
+        button.innerHTML = '🌙 Dark Mode :3';
+    }
+}
+</script>
             <!-- Music Player Card -->
             <div id="music-card" class="card tab-content active">
                 <h2>🎧 Custom MP3 Music Jukebox</h2>
