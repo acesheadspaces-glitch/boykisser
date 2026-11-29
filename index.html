@@ -131,7 +131,6 @@
             gap: 20px;
         }
 
-        /* --- BUTTON ROW FOR TABS & DARK MODE TOGGLE --- */
         .nav-tabs {
             display: flex;
             gap: 10px;
@@ -372,4 +371,402 @@
 <body>
 
     <header>
-        <h1>🐾 Boy
+        <h1>🐾 Boykisser Pastel Dreamland :3</h1>
+        <p class="subtitle">Error 153 defeated! Enjoy your cozy videos & music! :P</p>
+    </header>
+
+    <div class="main-layout">
+        <!-- Persistent Sidebar -->
+        <div class="sidebar">
+            <div class="card">
+                <h2>✨ Cozy Little Tasks</h2>
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="Add a silly task... :3">
+                    <button class="action-btn" onclick="addTodo()">Add</button>
+                </div>
+                <ul class="todo-list" id="todo-list"></ul>
+            </div>
+
+            <div class="card">
+                <h2>🐱 Pet the Boykisser!</h2>
+                <div class="pet-card">
+                    <div class="pet-avatar" onclick="petTheCat()">🐱</div>
+                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 8px;">Click me for headpats! :3</p>
+                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">Headpats given: <span id="pat-count">0</span> 🐾</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <div class="nav-tabs">
+                <div class="nav-buttons-group">
+                    <button class="tab-btn active" onclick="switchTab('music')">🎵 Music Jukebox</button>
+                    <button class="tab-btn" onclick="switchTab('video')">🎥 Videos & YT</button>
+                </div>
+                <!-- Dark Mode Toggle Button sitting right next to the page tabs! :3 -->
+                <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode :3</button>
+            </div>
+
+            <!-- Music Player Card -->
+            <div id="music-card" class="card tab-content active">
+                <h2>🎧 Custom MP3 Music Jukebox</h2>
+                <div class="media-uploader">
+                    <label for="mp3-upload">Upload your MP3 files (.mp3):</label>
+                    <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
+                </div>
+                <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
+                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">No song playing yet, uwu~ :3</p>
+                <h3>Playlist Queue</h3>
+                <div class="playlist" id="audio-playlist"></div>
+            </div>
+
+            <!-- Video Player Card -->
+            <div id="video-card" class="card tab-content">
+                <h2>🎥 Boykisser Video Playlist</h2>
+                <div class="playlist-input">
+                    <input type="text" id="yt-link-input" placeholder="Paste YouTube link (e.g. youtube.com/watch?v=...)">
+                    <button class="action-btn" onclick="addYouTubeVideo()">Add YouTube Video :3</button>
+                </div>
+                <div class="media-uploader">
+                    <label for="mp4-upload">Or upload local .mp4 video files:</label>
+                    <input type="file" id="mp4-upload" accept="video/mp4" multiple>
+                </div>
+                
+                <div class="video-container" id="video-display-container">
+                    <div id="yt-player-div"></div>
+                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">Select or add a video to play! :P</p>
+                </div>
+                
+                <h3 style="margin-top: 15px;">Video Queue</h3>
+                <div class="playlist" id="video-playlist"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            
+            if(tabName === 'music') {
+                document.getElementById('music-card').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if(tabName === 'video') {
+                document.getElementById('video-card').classList.add('active');
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // --- DARK MODE TOGGLE SCRIPT ---
+        function toggleDarkMode() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            
+            const button = document.getElementById('theme-toggle');
+            if (body.classList.contains('dark-mode')) {
+                button.innerHTML = '☀️ Light Mode :3';
+                localStorage.setItem('boykisser_theme', 'dark');
+            } else {
+                button.innerHTML = '🌙 Dark Mode :3';
+                localStorage.setItem('boykisser_theme', 'light');
+            }
+        }
+
+        // Check saved theme preference on load, OwO!
+        if (localStorage.getItem('boykisser_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('theme-toggle').innerHTML = '☀️ Light Mode :3';
+        }
+
+        // --- AUDIO PLAYER LOGIC ---
+        let audioFiles = [];
+        let currentAudioIndex = 0;
+        const audioPlayer = document.getElementById('audio-player');
+        const audioPlaylistEl = document.getElementById('audio-playlist');
+        const nowPlayingAudio = document.getElementById('now-playing-audio');
+
+        document.getElementById('mp3-upload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for(let file of files) {
+                const url = URL.createObjectURL(file);
+                audioFiles.push({ name: file.name, url: url });
+            }
+            renderAudioPlaylist();
+            if(audioFiles.length === files.length && audioFiles.length > 0) {
+                playAudio(0);
+            }
+        });
+
+        function renderAudioPlaylist() {
+            audioPlaylistEl.innerHTML = '';
+            if(audioFiles.length === 0) {
+                audioPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">Upload MP3s above to build your queue! :3</p>`;
+                return;
+            }
+            audioFiles.forEach((song, index) => {
+                const item = document.createElement('div');
+                item.className = `playlist-item ${index === currentAudioIndex ? 'playing' : ''}`;
+                item.innerHTML = `<span>🎵 ${song.name}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeAudio(${index})">X</button>`;
+                item.onclick = () => playAudio(index);
+                audioPlaylistEl.appendChild(item);
+            });
+        }
+
+        function playAudio(index) {
+            if(audioFiles.length === 0) return;
+            currentAudioIndex = index;
+            audioPlayer.src = audioFiles[index].url;
+            audioPlayer.play();
+            nowPlayingAudio.innerText = `Now playing: ${audioFiles[index].name} :3`;
+            renderAudioPlaylist();
+        }
+
+        audioPlayer.onended = () => {
+            if(audioFiles.length > 0) {
+                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+                playAudio(currentAudioIndex);
+            }
+        };
+
+        function removeAudio(index) {
+            audioFiles.splice(index, 1);
+            if(currentAudioIndex >= audioFiles.length) currentAudioIndex = Math.max(0, audioFiles.length - 1);
+            renderAudioPlaylist();
+            if(audioFiles.length === 0) {
+                audioPlayer.pause();
+                audioPlayer.src = '';
+                nowPlayingAudio.innerText = "No song playing yet, uwu~ :3";
+            }
+        }
+
+        // --- YOUTUBE API & VIDEO LOGIC ---
+        let videoPlaylist = JSON.parse(localStorage.getItem('boykisser_videos')) || [];
+        let currentVideoIndex = 0;
+        let ytPlayer = null;
+        let apiReady = false;
+        const videoContainer = document.getElementById('video-display-container');
+        const videoPlaylistEl = document.getElementById('video-playlist');
+        const placeholderText = document.getElementById('video-placeholder-text');
+
+        window.onYouTubeIframeAPIReady = function() {
+            apiReady = true;
+            if(videoPlaylist.length > 0) {
+                playVideo(0);
+            }
+        };
+
+        function parseYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function addYouTubeVideo() {
+            const input = document.getElementById('yt-link-input');
+            const url = input.value.trim();
+            const videoId = parseYouTubeId(url);
+            
+            if(!videoId) {
+                alert("Oopsie! That doesn't look like a valid YouTube link, fren! >.<");
+                return;
+            }
+
+            videoPlaylist.push({
+                type: 'youtube',
+                title: `YouTube Video (${videoId})`,
+                id: videoId
+            });
+
+            input.value = '';
+            saveVideoState();
+            renderVideoPlaylist();
+            if(videoPlaylist.length === 1) {
+                playVideo(0);
+            }
+        }
+
+        document.getElementById('mp4-upload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for(let file of files) {
+                const url = URL.createObjectURL(file);
+                videoPlaylist.push({
+                    type: 'local',
+                    title: file.name,
+                    url: url
+                });
+            }
+            saveVideoState();
+            renderVideoPlaylist();
+            if(videoPlaylist.length === files.length && videoPlaylist.length > 0) {
+                playVideo(0);
+            }
+        });
+
+        function saveVideoState() {
+            const toSave = videoPlaylist.map(v => ({
+                type: v.type,
+                title: v.title,
+                id: v.id || null
+            }));
+            localStorage.setItem('boykisser_videos', JSON.stringify(toSave));
+        }
+
+        function renderVideoPlaylist() {
+            videoPlaylistEl.innerHTML = '';
+            if(videoPlaylist.length === 0) {
+                videoPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">Add YouTube links or upload MP4s above! :P</p>`;
+                return;
+            }
+            videoPlaylist.forEach((vid, index) => {
+                const item = document.createElement('div');
+                item.className = `playlist-item ${index === currentVideoIndex ? 'playing' : ''}`;
+                item.innerHTML = `<span>${vid.type === 'youtube' ? '📺' : '🎬'} ${vid.title}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeVideo(${index})">X</button>`;
+                item.onclick = () => playVideo(index);
+                videoPlaylistEl.appendChild(item);
+            });
+        }
+
+        function playVideo(index) {
+            if(videoPlaylist.length === 0) return;
+            currentVideoIndex = index;
+            const vid = videoPlaylist[index];
+            
+            const existingVideoEl = videoContainer.querySelector('video');
+            if(existingVideoEl) existingVideoEl.remove();
+
+            if(vid.type === 'youtube') {
+                placeholderText.style.display = 'none';
+                if(apiReady) {
+                    if(!ytPlayer) {
+                        ytPlayer = new YT.Player('yt-player-div', {
+                            videoId: vid.id,
+                            playerVars: { 'autoplay': 1, 'controls': 1 },
+                            events: {
+                                'onStateChange': onPlayerStateChange
+                            }
+                        });
+                    } else {
+                        ytPlayer.loadVideoById(vid.id);
+                    }
+                }
+            } else if(vid.type === 'local') {
+                if(ytPlayer) {
+                    ytPlayer.stopVideo();
+                }
+                if(vid.url) {
+                    placeholderText.style.display = 'none';
+                    const videoEl = document.createElement('video');
+                    videoEl.src = vid.url;
+                    videoEl.controls = true;
+                    videoEl.autoplay = true;
+                    videoContainer.appendChild(videoEl);
+                } else {
+                    placeholderText.style.display = 'flex';
+                    placeholderText.innerText = `Please re-upload local video "${vid.title}"! :3`;
+                }
+            }
+            renderVideoPlaylist();
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                if(videoPlaylist.length > 0) {
+                    currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
+                    playVideo(currentVideoIndex);
+                }
+            }
+        }
+
+        function removeVideo(index) {
+            videoPlaylist.splice(index, 1);
+            saveVideoState();
+            if(currentVideoIndex >= videoPlaylist.length) currentVideoIndex = Math.max(0, videoPlaylist.length - 1);
+            renderVideoPlaylist();
+            if(videoPlaylist.length === 0) {
+                if(ytPlayer) ytPlayer.stopVideo();
+                placeholderText.style.display = 'flex';
+                placeholderText.innerText = "Select or add a video to play! :P";
+            } else {
+                playVideo(currentVideoIndex);
+            }
+        }
+
+        // --- PERSISTENT TO-DO LIST ---
+        let todos = JSON.parse(localStorage.getItem('boykisser_todos')) || [
+            { text: "Listen to good music :3", completed: false },
+            { text: "Give the boykisser headpats :P", completed: false },
+            { text: "Watch cute videos uwu", completed: false }
+        ];
+
+        function saveTodos() {
+            localStorage.setItem('boykisser_todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const val = input.value.trim();
+            if(!val) return;
+            todos.push({ text: val, completed: false });
+            input.value = '';
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const listEl = document.getElementById('todo-list');
+            listEl.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = todo.completed ? 'completed' : '';
+                li.innerHTML = `
+                    <span onclick="toggleTodo(${index})" style="cursor: pointer; flex-grow: 1;">${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">Delete</button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        // --- PERSISTENT VIRTUAL PET ---
+        let patCount = parseInt(localStorage.getItem('boykisser_pats')) || 0;
+        document.getElementById('pat-count').innerText = patCount;
+
+        const messages = [
+            "Eep! Headpats! :3",
+            "You like petting boykissers, don't you? :P",
+            "Purrrrrr~ UwU",
+            "So warm and cozy! 💖",
+            "Mrehehehe! :3",
+            "More headpats please! >w<"
+        ];
+
+        function petTheCat() {
+            patCount++;
+            localStorage.setItem('boykisser_pats', patCount);
+            document.getElementById('pat-count').innerText = patCount;
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('pet-message').innerText = randomMsg;
+        }
+
+        // Initial renders
+        renderTodos();
+        renderVideoPlaylist();
+        renderAudioPlaylist();
+    </script>
+</body>
+</html>
