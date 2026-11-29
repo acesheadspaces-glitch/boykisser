@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>boykisser dreamland :3</title>
+    <title>boykisser pastel dreamland :3</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -37,7 +37,7 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
 
-        /* --- DARK MODE STYLES FOR THE WHOLE SITE, OwO! --- */
+        /* --- dark mode styles for the whole site, owo! --- */
         body.dark-mode {
             background: linear-gradient(135deg, #1a1118 0%, #251622 50%, #150d1a) !important;
             color: #ffb6c1 !important;
@@ -290,13 +290,31 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        .video-container #yt-player-div, .video-container video {
+        .video-container iframe, .video-container video {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             border: none;
+        }
+
+        /* --- custom boykisser pet photo styling --- */
+        .pet-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid var(--pastel-pink);
+            cursor: pointer;
+            animation: floatCat 3s ease-in-out infinite;
+            user-select: none;
+            box-shadow: 0 4px 15px rgba(255, 179, 198, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .pet-img:hover {
+            transform: scale(1.08);
         }
 
         .todo-input-group {
@@ -344,13 +362,6 @@
             padding: 5px;
         }
 
-        .pet-avatar {
-            font-size: 4rem;
-            animation: floatCat 3s ease-in-out infinite;
-            cursor: pointer;
-            user-select: none;
-        }
-
         @keyframes floatCat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-8px); }
@@ -371,81 +382,79 @@
 <body>
 
     <header>
-        <h1>🐾 Boykisser Pastel Dreamland :3</h1>
-        <p class="subtitle">Error 153 defeated! Enjoy your cozy videos & music! :P</p>
+        <h1>🐾 boykisser pastel dreamland :3</h1>
+        <p class="subtitle">error 153 defeated! enjoy your cozy videos & music! :p</p>
     </header>
 
     <div class="main-layout">
-        <!-- Persistent Sidebar -->
+        <!-- persistent sidebar -->
         <div class="sidebar">
             <div class="card">
-                <h2>✨ cozy little taskz</h2>
+                <h2>✨ cozy little tasks</h2>
                 <div class="todo-input-group">
-                    <input type="text" id="todo-input" placeholder="Add a silly task... :3">
-                    <button class="action-btn" onclick="addTodo()">Add</button>
+                    <input type="text" id="todo-input" placeholder="add a silly task... :3">
+                    <button class="action-btn" onclick="addTodo()">add</button>
                 </div>
                 <ul class="todo-list" id="todo-list"></ul>
             </div>
 
             <div class="card">
-                <h2>🐱 Pet the Boykisser!</h2>
+                <h2>🐱 pet the boykisser!</h2>
                 <div class="pet-card">
-                    <div class="pet-avatar" onclick="petTheCat()">🐱</div>
-                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 8px;">Click me for headpats! :3</p>
-                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">Headpats given: <span id="pat-count">0</span> 🐾</p>
+                    <!-- custom boykisser.png image pet :3 -->
+                    <img src="boykisser.png" alt="boykisser pet" class="pet-img" onclick="petTheCat()">
+                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 10px;">click me for headpats! :3</p>
+                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">headpats given: <span id="pat-count">0</span> 🐾</p>
                 </div>
             </div>
         </div>
 
-        <!-- Main Workspace -->
+        <!-- main workspace -->
         <div class="workspace">
             <div class="nav-tabs">
                 <div class="nav-buttons-group">
-                    <button class="tab-btn active" onclick="switchTab('music')">🎵 Music Jukebox</button>
-                    <button class="tab-btn" onclick="switchTab('video')">🎥 Videos & YT</button>
+                    <button class="tab-btn active" onclick="switchTab('music')">🎵 music jukebox</button>
+                    <button class="tab-btn" onclick="switchTab('video')">🎥 videos & yt</button>
                 </div>
-                <!-- Dark Mode Toggle Button sitting right next to the page tabs! :3 -->
-                <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode :3</button>
+                <!-- dark mode toggle button right next to tabs! :3 -->
+                <button id="theme-toggle" onclick="toggleDarkMode()">🌙 dark mode :3</button>
             </div>
 
-            <!-- Music Player Card -->
+            <!-- music player card -->
             <div id="music-card" class="card tab-content active">
-                <h2>🎧 Custom MP3 Music Jukebox</h2>
+                <h2>🎧 custom mp3 music jukebox</h2>
                 <div class="media-uploader">
-                    <label for="mp3-upload">Upload your MP3 files (.mp3):</label>
+                    <label for="mp3-upload">upload your mp3 files (.mp3):</label>
                     <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
                 </div>
                 <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
-                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">No song playing yet, uwu~ :3</p>
-                <h3>Playlist Queue</h3>
+                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">no song playing yet, uwu~ :3</p>
+                <h3>playlist queue</h3>
                 <div class="playlist" id="audio-playlist"></div>
             </div>
 
-            <!-- Video Player Card -->
+            <!-- video player card -->
             <div id="video-card" class="card tab-content">
-                <h2>🎥 Boykisser Video Playlist</h2>
+                <h2>🎥 boykisser video playlist</h2>
                 <div class="playlist-input">
-                    <input type="text" id="yt-link-input" placeholder="Paste YouTube link (e.g. youtube.com/watch?v=...)">
-                    <button class="action-btn" onclick="addYouTubeVideo()">Add YouTube Video :3</button>
+                    <input type="text" id="yt-link-input" placeholder="paste youtube link (e.g. youtube.com/watch?v=...)">
+                    <button class="action-btn" onclick="addYouTubeVideo()">add youtube video :3</button>
                 </div>
                 <div class="media-uploader">
-                    <label for="mp4-upload">Or upload local .mp4 video files:</label>
+                    <label for="mp4-upload">or upload local .mp4 video files:</label>
                     <input type="file" id="mp4-upload" accept="video/mp4" multiple>
                 </div>
                 
                 <div class="video-container" id="video-display-container">
-                    <div id="yt-player-div"></div>
-                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">Select or add a video to play! :P</p>
+                    <div id="video-embed-box" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0;"></div>
+                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">select or add a video to play! :p</p>
                 </div>
                 
-                <h3 style="margin-top: 15px;">Video Queue</h3>
+                <h3 style="margin-top: 15px;">video queue</h3>
                 <div class="playlist" id="video-playlist"></div>
             </div>
         </div>
     </div>
-
-    <!-- Load YouTube IFrame Player API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
         function switchTab(tabName) {
@@ -461,28 +470,27 @@
             }
         }
 
-        // --- DARK MODE TOGGLE SCRIPT ---
+        // --- dark mode toggle script ---
         function toggleDarkMode() {
             const body = document.body;
             body.classList.toggle('dark-mode');
             
             const button = document.getElementById('theme-toggle');
             if (body.classList.contains('dark-mode')) {
-                button.innerHTML = '☀️ Light Mode :3';
+                button.innerHTML = '☀️ light mode :3';
                 localStorage.setItem('boykisser_theme', 'dark');
             } else {
-                button.innerHTML = '🌙 Dark Mode :3';
+                button.innerHTML = '🌙 dark mode :3';
                 localStorage.setItem('boykisser_theme', 'light');
             }
         }
 
-        // Check saved theme preference on load, OwO!
         if (localStorage.getItem('boykisser_theme') === 'dark') {
             document.body.classList.add('dark-mode');
-            document.getElementById('theme-toggle').innerHTML = '☀️ Light Mode :3';
+            document.getElementById('theme-toggle').innerHTML = '☀️ light mode :3';
         }
 
-        // --- AUDIO PLAYER LOGIC ---
+        // --- audio player logic ---
         let audioFiles = [];
         let currentAudioIndex = 0;
         const audioPlayer = document.getElementById('audio-player');
@@ -504,13 +512,13 @@
         function renderAudioPlaylist() {
             audioPlaylistEl.innerHTML = '';
             if(audioFiles.length === 0) {
-                audioPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">Upload MP3s above to build your queue! :3</p>`;
+                audioPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">upload mp3s above to build your queue! :3</p>`;
                 return;
             }
             audioFiles.forEach((song, index) => {
                 const item = document.createElement('div');
                 item.className = `playlist-item ${index === currentAudioIndex ? 'playing' : ''}`;
-                item.innerHTML = `<span>🎵 ${song.name}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeAudio(${index})">X</button>`;
+                item.innerHTML = `<span>🎵 ${song.name}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeAudio(${index})">x</button>`;
                 item.onclick = () => playAudio(index);
                 audioPlaylistEl.appendChild(item);
             });
@@ -521,7 +529,7 @@
             currentAudioIndex = index;
             audioPlayer.src = audioFiles[index].url;
             audioPlayer.play();
-            nowPlayingAudio.innerText = `Now playing: ${audioFiles[index].name} :3`;
+            nowPlayingAudio.innerText = `now playing: ${audioFiles[index].name} :3`;
             renderAudioPlaylist();
         }
 
@@ -539,25 +547,16 @@
             if(audioFiles.length === 0) {
                 audioPlayer.pause();
                 audioPlayer.src = '';
-                nowPlayingAudio.innerText = "No song playing yet, uwu~ :3";
+                nowPlayingAudio.innerText = "no song playing yet, uwu~ :3";
             }
         }
 
-        // --- YOUTUBE API & VIDEO LOGIC ---
+        // --- video & youtube logic ---
         let videoPlaylist = JSON.parse(localStorage.getItem('boykisser_videos')) || [];
         let currentVideoIndex = 0;
-        let ytPlayer = null;
-        let apiReady = false;
-        const videoContainer = document.getElementById('video-display-container');
+        const videoEmbedBox = document.getElementById('video-embed-box');
         const videoPlaylistEl = document.getElementById('video-playlist');
         const placeholderText = document.getElementById('video-placeholder-text');
-
-        window.onYouTubeIframeAPIReady = function() {
-            apiReady = true;
-            if(videoPlaylist.length > 0) {
-                playVideo(0);
-            }
-        };
 
         function parseYouTubeId(url) {
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
@@ -571,13 +570,13 @@
             const videoId = parseYouTubeId(url);
             
             if(!videoId) {
-                alert("Oopsie! That doesn't look like a valid YouTube link, fren! >.<");
+                alert("oopsie! that doesn't look like a valid youtube link, fren! >.<");
                 return;
             }
 
             videoPlaylist.push({
                 type: 'youtube',
-                title: `YouTube Video (${videoId})`,
+                title: `youtube video (${videoId})`,
                 id: videoId
             });
 
@@ -610,7 +609,8 @@
             const toSave = videoPlaylist.map(v => ({
                 type: v.type,
                 title: v.title,
-                id: v.id || null
+                id: v.id || null,
+                url: v.url || null
             }));
             localStorage.setItem('boykisser_videos', JSON.stringify(toSave));
         }
@@ -618,13 +618,13 @@
         function renderVideoPlaylist() {
             videoPlaylistEl.innerHTML = '';
             if(videoPlaylist.length === 0) {
-                videoPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">Add YouTube links or upload MP4s above! :P</p>`;
+                videoPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; padding: 5px;">add youtube links or upload mp4s above! :p</p>`;
                 return;
             }
             videoPlaylist.forEach((vid, index) => {
                 const item = document.createElement('div');
                 item.className = `playlist-item ${index === currentVideoIndex ? 'playing' : ''}`;
-                item.innerHTML = `<span>${vid.type === 'youtube' ? '📺' : '🎬'} ${vid.title}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeVideo(${index})">X</button>`;
+                item.innerHTML = `<span>${vid.type === 'youtube' ? '📺' : '🎬'} ${vid.title}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeVideo(${index})">x</button>`;
                 item.onclick = () => playVideo(index);
                 videoPlaylistEl.appendChild(item);
             });
@@ -635,50 +635,33 @@
             currentVideoIndex = index;
             const vid = videoPlaylist[index];
             
-            const existingVideoEl = videoContainer.querySelector('video');
-            if(existingVideoEl) existingVideoEl.remove();
+            placeholderText.style.display = 'none';
+            videoEmbedBox.innerHTML = '';
 
             if(vid.type === 'youtube') {
-                placeholderText.style.display = 'none';
-                if(apiReady) {
-                    if(!ytPlayer) {
-                        ytPlayer = new YT.Player('yt-player-div', {
-                            videoId: vid.id,
-                            playerVars: { 'autoplay': 1, 'controls': 1 },
-                            events: {
-                                'onStateChange': onPlayerStateChange
-                            }
-                        });
-                    } else {
-                        ytPlayer.loadVideoById(vid.id);
-                    }
-                }
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://www.youtube.com/embed/${vid.id}?autoplay=1`;
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = 'none';
+                videoEmbedBox.appendChild(iframe);
             } else if(vid.type === 'local') {
-                if(ytPlayer) {
-                    ytPlayer.stopVideo();
-                }
                 if(vid.url) {
-                    placeholderText.style.display = 'none';
                     const videoEl = document.createElement('video');
                     videoEl.src = vid.url;
                     videoEl.controls = true;
                     videoEl.autoplay = true;
-                    videoContainer.appendChild(videoEl);
+                    videoEl.style.width = '100%';
+                    videoEl.style.height = '100%';
+                    videoEmbedBox.appendChild(videoEl);
                 } else {
                     placeholderText.style.display = 'flex';
-                    placeholderText.innerText = `Please re-upload local video "${vid.title}"! :3`;
+                    placeholderText.innerText = `please re-upload local video "${vid.title}"! :3`;
                 }
             }
             renderVideoPlaylist();
-        }
-
-        function onPlayerStateChange(event) {
-            if (event.data === YT.PlayerState.ENDED) {
-                if(videoPlaylist.length > 0) {
-                    currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
-                    playVideo(currentVideoIndex);
-                }
-            }
         }
 
         function removeVideo(index) {
@@ -687,19 +670,19 @@
             if(currentVideoIndex >= videoPlaylist.length) currentVideoIndex = Math.max(0, videoPlaylist.length - 1);
             renderVideoPlaylist();
             if(videoPlaylist.length === 0) {
-                if(ytPlayer) ytPlayer.stopVideo();
+                videoEmbedBox.innerHTML = '';
                 placeholderText.style.display = 'flex';
-                placeholderText.innerText = "Select or add a video to play! :P";
+                placeholderText.innerText = "select or add a video to play! :p";
             } else {
                 playVideo(currentVideoIndex);
             }
         }
 
-        // --- PERSISTENT TO-DO LIST ---
+        // --- persistent to-do list ---
         let todos = JSON.parse(localStorage.getItem('boykisser_todos')) || [
-            { text: "Listen to good music :3", completed: false },
-            { text: "Give the boykisser headpats :P", completed: false },
-            { text: "Watch cute videos uwu", completed: false }
+            { text: "listen to good music :3", completed: false },
+            { text: "give the boykisser headpats :p", completed: false },
+            { text: "watch cute videos uwu", completed: false }
         ];
 
         function saveTodos() {
@@ -736,23 +719,23 @@
                 li.className = todo.completed ? 'completed' : '';
                 li.innerHTML = `
                     <span onclick="toggleTodo(${index})" style="cursor: pointer; flex-grow: 1;">${todo.text}</span>
-                    <button class="delete-btn" onclick="deleteTodo(${index})">Delete</button>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">delete</button>
                 `;
                 listEl.appendChild(li);
             });
         }
 
-        // --- PERSISTENT VIRTUAL PET ---
+        // --- persistent virtual pet ---
         let patCount = parseInt(localStorage.getItem('boykisser_pats')) || 0;
         document.getElementById('pat-count').innerText = patCount;
 
         const messages = [
-            "Eep! Headpats! :3",
-            "You like petting boykissers, don't you? :P",
-            "Purrrrrr~ UwU",
-            "So warm and cozy! 💖",
-            "Mrehehehe! :3",
-            "More headpats please! >w<"
+            "eep! headpats! :3",
+            "you like petting boykissers, don't you? :p",
+            "purrrrrr~ uwu",
+            "so warm and cozy! 💖",
+            "mrehehehe! :3",
+            "more headpats please! >w<"
         ];
 
         function petTheCat() {
@@ -763,7 +746,6 @@
             document.getElementById('pet-message').innerText = randomMsg;
         }
 
-        // Initial renders
         renderTodos();
         renderVideoPlaylist();
         renderAudioPlaylist();
