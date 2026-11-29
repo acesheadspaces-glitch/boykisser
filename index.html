@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boykisser Pastel Dreamland :3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #ffb3c6;
+            --pastel-pink-light: #ffe5ec;
+            --pastel-pink-dark: #ff8fab;
+            --pastel-purple: #e0bbe4;
+            --pastel-blue: #b5ead7;
+            --pastel-yellow: #fff3b0;
+            --text-color: #6a4c51;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 32px rgba(255, 179, 198, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffcbf2 50%, #e8dff5 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d87093;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #8c6d73;
+            margin-top: 5px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .tab-btn {
+            background-color: var(--pastel-pink-light);
+            border: 2px solid var(--pastel-pink);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--pastel-pink-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 3px solid white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #c75b7a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3rem;
+        }
+
+        .media-uploader, .playlist-input {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="file"] {
+            padding: 12px 18px;
+            border-radius: 15px;
+            border: 2px solid var(--pastel-pink);
+            outline: none;
+            background: white;
+            color: var(--text-color);
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        button.action-btn {
+            background-color: var(--pastel-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.action-btn:hover {
+            background-color: var(--pastel-pink-dark);
+        }
+
+        .playlist {
+            max-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+            padding-right: 5px;
+        }
+
+        .playlist-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--pastel-pink-light);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .playlist-item:hover {
+            background: var(--pastel-pink-light);
+        }
+
+        .playlist-item.playing {
+            border: 2px solid var(--pastel-pink-dark);
+            background: #ffe6ed;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-container #yt-player-div, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .todo-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .todo-input-group input {
+            padding: 10px 14px;
+            font-size: 0.95rem;
+        }
+
+        .todo-input-group button {
+            padding: 10px 15px;
+        }
+
+        ul.todo-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        ul.todo-list li {
+            background: white;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--pastel-pink-light);
+            font-size: 0.95rem;
+        }
+
+        ul.todo-list li.completed span {
+            text-decoration: line-through;
+            color: #bfa5ac;
+        }
+
+        .pet-card {
+            text-align: center;
+            padding: 5px;
+        }
+
+        .pet-avatar {
+            font-size: 4rem;
+            animation: floatCat 3s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @keyframes floatCat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐾 Boykisser Pastel Dreamland :3</h1>
+        <p class="subtitle">Error 153 defeated! Enjoy your cozy videos & music! :P</p>
+    </header>
+
+    <div class="main-layout">
+        <!-- Persistent Sidebar -->
+        <div class="sidebar">
+            <div class="card">
+                <h2>✨ Cozy Little Tasks</h2>
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="Add a silly task... :3">
+                    <button class="action-btn" onclick="addTodo()">Add</button>
+                </div>
+                <ul class="todo-list" id="todo-list"></ul>
+            </div>
+
+            <div class="card">
+                <h2>🐱 Pet the Boykisser!</h2>
+                <div class="pet-card">
+                    <div class="pet-avatar" onclick="petTheCat()">🐱</div>
+                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 8px;">Click me for headpats! :3</p>
+                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">Headpats given: <span id="pat-count">0</span> 🐾</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('music')">🎵 Music Jukebox</button>
+                <button class="tab-btn" onclick="switchTab('video')">🎥 Videos & YT</button>
+            </div>
+
+            <!-- Music Player Card -->
+            <div id="music-card" class="card tab-content active">
+                <h2>🎧 Custom MP3 Music Jukebox</h2>
+                <div class="media-uploader">
+                    <label for="mp3-upload">Upload your MP3 files (.mp3):</label>
+                    <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
+                </div>
+                <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
+                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">No song playing yet, uwu~ :3</p>
+                <h3>Playlist Queue</h3>
+                <div class="playlist" id="audio-playlist"></div>
+            </div>
+
+            <!-- Video Player Card -->
+            <div id="video-card" class="card tab-content">
+                <h2>🎥 Boykisser Video Playlist</h2>
+                <div class="playlist-input">
+                    <input type="text" id="yt-link-input" placeholder="Paste YouTube link (e.g. youtube.com/watch?v=...)">
+                    <button class="action-btn" onclick="addYouTubeVideo()">Add YouTube Video :3</button>
+                </div>
+                <div class="media-uploader">
+                    <label for="mp4-upload">Or upload local .mp4 video files:</label>
+                    <input type="file" id="mp4-upload" accept="video/mp4" multiple>
+                </div>
+                
+                <div class="video-container" id="video-display-container">
+                    <div id="yt-player-div"></div>
+                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">Select or add a video to play! :P</p>
+                </div>
+                
+                <h3 style="margin-top: 15px;">Video Queue</h3>
+                <div class="playlist" id="video-playlist"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            
+            if(tabName === 'music') {
+                document.getElementById('music-card').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if(tabName === 'video') {
+                document.getElementById('video-card').classList.add('active');
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // --- AUDIO PLAYER LOGIC ---
+        let audioFiles = [];
+        let currentAudioIndex = 0;
+        const audioPlayer = document.getElementById('audio-player');
+        const audioPlaylistEl = document.getElementById('audio-playlist');
+        const nowPlayingAudio = document.getElementById('now-playing-audio');
+
+        document.getElementById('mp3-upload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for(let file of files) {
+                const url = URL.createObjectURL(file);
+                audioFiles.push({ name: file.name, url: url });
+            }
+            renderAudioPlaylist();
+            if(audioFiles.length === files.length && audioFiles.length > 0) {
+                playAudio(0);
+            }
+        });
+
+        function renderAudioPlaylist() {
+            audioPlaylistEl.innerHTML = '';
+            if(audioFiles.length === 0) {
+                audioPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; color: #8c6d73; padding: 5px;">Upload MP3s above to build your queue! :3</p>`;
+                return;
+            }
+            audioFiles.forEach((song, index) => {
+                const item = document.createElement('div');
+                item.className = `playlist-item ${index === currentAudioIndex ? 'playing' : ''}`;
+                item.innerHTML = `<span>🎵 ${song.name}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeAudio(${index})">X</button>`;
+                item.onclick = () => playAudio(index);
+                audioPlaylistEl.appendChild(item);
+            });
+        }
+
+        function playAudio(index) {
+            if(audioFiles.length === 0) return;
+            currentAudioIndex = index;
+            audioPlayer.src = audioFiles[index].url;
+            audioPlayer.play();
+            nowPlayingAudio.innerText = `Now playing: ${audioFiles[index].name} :3`;
+            renderAudioPlaylist();
+        }
+
+        audioPlayer.onended = () => {
+            if(audioFiles.length > 0) {
+                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+                playAudio(currentAudioIndex);
+            }
+        };
+
+        function removeAudio(index) {
+            audioFiles.splice(index, 1);
+            if(currentAudioIndex >= audioFiles.length) currentAudioIndex = Math.max(0, audioFiles.length - 1);
+            renderAudioPlaylist();
+            if(audioFiles.length === 0) {
+                audioPlayer.pause();
+                audioPlayer.src = '';
+                nowPlayingAudio.innerText = "No song playing yet, uwu~ :3";
+            }
+        }
+
+        // --- YOUTUBE API & VIDEO LOGIC ---
+        let videoPlaylist = JSON.parse(localStorage.getItem('boykisser_videos')) || [];
+        let currentVideoIndex = 0;
+        let ytPlayer = null;
+        let apiReady = false;
+        const videoContainer = document.getElementById('video-display-container');
+        const videoPlaylistEl = document.getElementById('video-playlist');
+        const placeholderText = document.getElementById('video-placeholder-text');
+
+        // Called automatically by YouTube API script
+        window.onYouTubeIframeAPIReady = function() {
+            apiReady = true;
+            if(videoPlaylist.length > 0) {
+                playVideo(0);
+            }
+        };
+
+        function parseYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function addYouTubeVideo() {
+            const input = document.getElementById('yt-link-input');
+            const url = input.value.trim();
+            const videoId = parseYouTubeId(url);
+            
+            if(!videoId) {
+                alert("Oopsie! That doesn't look like a valid YouTube link, fren! >.<");
+                return;
+            }
+
+            videoPlaylist.push({
+                type: 'youtube',
+                title: `YouTube Video (${videoId})`,
+                id: videoId
+            });
+
+            input.value = '';
+            saveVideoState();
+            renderVideoPlaylist();
+            if(videoPlaylist.length === 1) {
+                playVideo(0);
+            }
+        }
+
+        document.getElementById('mp4-upload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for(let file of files) {
+                const url = URL.createObjectURL(file);
+                videoPlaylist.push({
+                    type: 'local',
+                    title: file.name,
+                    url: url
+                });
+            }
+            saveVideoState();
+            renderVideoPlaylist();
+            if(videoPlaylist.length === files.length && videoPlaylist.length > 0) {
+                playVideo(0);
+            }
+        });
+
+        function saveVideoState() {
+            const toSave = videoPlaylist.map(v => ({
+                type: v.type,
+                title: v.title,
+                id: v.id || null
+            }));
+            localStorage.setItem('boykisser_videos', JSON.stringify(toSave));
+        }
+
+        function renderVideoPlaylist() {
+            videoPlaylistEl.innerHTML = '';
+            if(videoPlaylist.length === 0) {
+                videoPlaylistEl.innerHTML = `<p style="font-size: 0.9rem; color: #8c6d73; padding: 5px;">Add YouTube links or upload MP4s above! :P</p>`;
+                return;
+            }
+            videoPlaylist.forEach((vid, index) => {
+                const item = document.createElement('div');
+                item.className = `playlist-item ${index === currentVideoIndex ? 'playing' : ''}`;
+                item.innerHTML = `<span>${vid.type === 'youtube' ? '📺' : '🎬'} ${vid.title}</span> <button class="delete-btn" onclick="event.stopPropagation(); removeVideo(${index})">X</button>`;
+                item.onclick = () => playVideo(index);
+                videoPlaylistEl.appendChild(item);
+            });
+        }
+
+        function playVideo(index) {
+            if(videoPlaylist.length === 0) return;
+            currentVideoIndex = index;
+            const vid = videoPlaylist[index];
+            
+            // Remove any legacy local video elements
+            const existingVideoEl = videoContainer.querySelector('video');
+            if(existingVideoEl) existingVideoEl.remove();
+
+            if(vid.type === 'youtube') {
+                placeholderText.style.display = 'none';
+                if(apiReady) {
+                    if(!ytPlayer) {
+                        ytPlayer = new YT.Player('yt-player-div', {
+                            videoId: vid.id,
+                            playerVars: { 'autoplay': 1, 'controls': 1 },
+                            events: {
+                                'onStateChange': onPlayerStateChange
+                            }
+                        });
+                    } else {
+                        ytPlayer.loadVideoById(vid.id);
+                    }
+                }
+            } else if(vid.type === 'local') {
+                if(ytPlayer) {
+                    ytPlayer.stopVideo();
+                }
+                if(vid.url) {
+                    placeholderText.style.display = 'none';
+                    const videoEl = document.createElement('video');
+                    videoEl.src = vid.url;
+                    videoEl.controls = true;
+                    videoEl.autoplay = true;
+                    videoContainer.appendChild(videoEl);
+                } else {
+                    placeholderText.style.display = 'flex';
+                    placeholderText.innerText = `Please re-upload local video "${vid.title}"! :3`;
+                }
+            }
+            renderVideoPlaylist();
+        }
+
+        function onPlayerStateChange(event) {
+            // When video finishes playing (State 0), auto-advance to next in queue!
+            if (event.data === YT.PlayerState.ENDED) {
+                if(videoPlaylist.length > 0) {
+                    currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
+                    playVideo(currentVideoIndex);
+                }
+            }
+        }
+
+        function removeVideo(index) {
+            videoPlaylist.splice(index, 1);
+            saveVideoState();
+            if(currentVideoIndex >= videoPlaylist.length) currentVideoIndex = Math.max(0, videoPlaylist.length - 1);
+            renderVideoPlaylist();
+            if(videoPlaylist.length === 0) {
+                if(ytPlayer) ytPlayer.stopVideo();
+                placeholderText.style.display = 'flex';
+                placeholderText.innerText = "Select or add a video to play! :P";
+            } else {
+                playVideo(currentVideoIndex);
+            }
+        }
+
+        // --- PERSISTENT TO-DO LIST ---
+        let todos = JSON.parse(localStorage.getItem('boykisser_todos')) || [
+            { text: "Listen to good music :3", completed: false },
+            { text: "Give the boykisser headpats :P", completed: false },
+            { text: "Watch cute videos uwu", completed: false }
+        ];
+
+        function saveTodos() {
+            localStorage.setItem('boykisser_todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const val = input.value.trim();
+            if(!val) return;
+            todos.push({ text: val, completed: false });
+            input.value = '';
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const listEl = document.getElementById('todo-list');
+            listEl.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = todo.completed ? 'completed' : '';
+                li.innerHTML = `
+                    <span onclick="toggleTodo(${index})" style="cursor: pointer; flex-grow: 1;">${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">Delete</button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        // --- PERSISTENT VIRTUAL PET ---
+        let patCount = parseInt(localStorage.getItem('boykisser_pats')) || 0;
+        document.getElementById('pat-count').innerText = patCount;
+
+        const messages = [
+            "Eep! Headpats! :3",
+            "You like petting boykissers, don't you? :P",
+            "Purrrrrr~ UwU",
+            "So warm and cozy! 💖",
+            "Mrehehehe! :3",
+            "More headpats please! >w<"
+        ];
+
+        function petTheCat() {
+            patCount++;
+            localStorage.setItem('boykisser_pats', patCount);
+            document.getElementById('pat-count').innerText = patCount;
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('pet-message').innerText = randomMsg;
+        }
+
+        // Initial renders
+        renderTodos();
+        renderVideoPlaylist();
+        renderAudioPlaylist();
+    </script>
+</body>
+</html>
