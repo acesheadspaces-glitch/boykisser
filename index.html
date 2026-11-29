@@ -679,5 +679,52 @@
         renderVideoPlaylist();
         renderAudioPlaylist();
     </script>
+<button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode :3</button>
+
+    <!-- The CSS Styling -->
+    <style>
+    body {
+        background-color: #fff0f5;
+        color: #333333;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode {
+        background-color: #1a1118;
+        color: #ffb6c1;
+    }
+
+    #theme-toggle {
+        background-color: #ffb6c1;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+        transition: transform 0.2s;
+        margin: 20px;
+    }
+
+    #theme-toggle:hover {
+        transform: scale(1.05);
+    }
+    </style>
+
+    <!-- The JavaScript Code -->
+    <script>
+    function toggleDarkMode() {
+        const body = document.body;
+        body.classList.toggle('dark-mode');
+        
+        const button = document.getElementById('theme-toggle');
+        if (body.classList.contains('dark-mode')) {
+            button.innerHTML = '☀️ Light Mode :3';
+        } else {
+            button.innerHTML = '🌙 Dark Mode :3';
+        }
+    }
+    </script>
+
 </body>
 </html>
