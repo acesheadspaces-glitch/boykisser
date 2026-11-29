@@ -336,29 +336,26 @@
                 <button class="tab-btn active" onclick="switchTab('music')">🎵 Music Jukebox</button>
                 <button class="tab-btn" onclick="switchTab('video')">🎥 Videos & YT</button>
             </div>
-<!-- Container to keep all your buttons side-by-side, UwU! :3 -->
+<!-- The button container right next to your other page buttons, :3 -->
 <div class="button-row">
-    <!-- Example of your existing page buttons -->
     <button class="page-btn">Home :3</button>
     <button class="page-btn">Gallery OwO</button>
-
-    <!-- Your new Dark Mode Toggle Button! -->
     <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode :3</button>
 </div>
 
-<!-- All the CSS Styling for the layout and themes :3 -->
+<!-- All the CSS Styling for the whole site's dark mode :3 -->
 <style>
-/* Default Light Theme */
+/* Base Light Theme for the WHOLE site */
 body {
-    background-color: #fff0f5;
-    color: #333333;
+    background-color: #fff0f5 !important; /* Soft pink background */
+    color: #333333 !important; /* Dark text for readability */
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Dark Theme Colors, OwO! */
+/* Dark Theme for the WHOLE site, OwO! */
 body.dark-mode {
-    background-color: #1a1118;
-    color: #ffb6c1;
+    background-color: #1a1118 !important; /* Deep cozy dark plum */
+    color: #ffb6c1 !important; /* Soft pink text */
 }
 
 /* Side-by-side flex layout for buttons */
@@ -388,7 +385,7 @@ body.dark-mode {
 }
 </style>
 
-<!-- The JavaScript that makes the dark mode magic happen :3 -->
+<!-- The JavaScript that flips the whole body class, :3 -->
 <script>
 function toggleDarkMode() {
     const body = document.body;
