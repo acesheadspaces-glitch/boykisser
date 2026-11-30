@@ -35,6 +35,56 @@
             padding: 20px;
             overflow-x: hidden;
             transition: background 0.3s ease, color 0.3s ease;
+            position: relative;
+        }
+
+        /* --- floating background space texts, owo! --- */
+        .floating-space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .space-text {
+            position: absolute;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: rgba(216, 112, 147, 0.35);
+            user-select: none;
+            white-space: nowrap;
+            animation: floatAround 18s linear infinite;
+        }
+
+        body.dark-mode .space-text {
+            color: rgba(255, 182, 193, 0.25);
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translate(var(--start-x), 105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--end-x), -10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ensure content sits above the floating space background */
+        header, .main-layout {
+            position: relative;
+            z-index: 1;
         }
 
         /* --- dark mode styles for the whole site, owo! --- */
@@ -381,6 +431,9 @@
 </head>
 <body>
 
+    <!-- floating background space texts -->
+    <div class="floating-space" id="space-container"></div>
+
     <header>
         <h1>🐾 boykisser pastel dreamland :3</h1>
         <p class="subtitle">error 153 defeated! enjoy your cozy videos & music! :p</p>
@@ -457,6 +510,52 @@
     </div>
 
     <script>
+        // --- floating space text generator ---
+        const spacePhrases = [
+            "you like kissing boys, don't you? :3",
+            "mrehehehe~ :P",
+            "uwu",
+            "so cozy! ✨",
+            "headpats pls :3",
+            "boykisser energy 💖",
+            "purrrrr~",
+            "silly little creature >w<",
+            "maximum comfy vibes",
+            "oopsie :p"
+        ];
+
+        function createFloatingText() {
+            const container = document.getElementById('space-container');
+            if (!container) return;
+
+            const el = document.createElement('div');
+            el.className = 'space-text';
+            el.innerText = spacePhrases[Math.floor(Math.random() * spacePhrases.length)];
+
+            // random horizontal start and end positions
+            const startX = Math.random() * 90 + 'vw';
+            const endX = (parseFloat(startX) + (Math.random() * 30 - 15)) + 'vw';
+            const duration = Math.random() * 8 + 14; // 14 to 22 seconds
+
+            el.style.setProperty('--start-x', startX);
+            el.style.setProperty('--end-x', endX);
+            el.style.animationDuration = duration + 's';
+
+            container.appendChild(el);
+
+            // remove element after animation finishes
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        // spawn floating texts periodically
+        setInterval(createFloatingText, 2500);
+        // generate a few right away
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFloatingText, i * 600);
+        }
+
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
