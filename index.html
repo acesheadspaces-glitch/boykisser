@@ -906,13 +906,92 @@
             "more headpats please! >w<"
         ];
 
+       // --- persistent to-do list ---
+        let todos = JSON.parse(localStorage.getItem('boykisser_todos')) || [
+            { text: "listen to good music :3", completed: false },
+            { text: "give the boykisser headpats :p", completed: false },
+            { text: "watch cute videos uwu", completed: false }
+        ];
+
+        function saveTodos() {
+            localStorage.setItem('boykisser_todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const val = input.value.trim();
+            if(!val) return;
+            todos.push({ text: val, completed: false });
+            input.value = '';
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const listEl = document.getElementById('todo-list');
+            listEl.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = todo.completed ? 'completed' : '';
+                li.innerHTML = `
+                    <span onclick="toggleTodo(${index})" style="cursor: pointer; flex-grow: 1;">${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">delete</button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        // --- persistent virtual pet with 3 random meow sounds ---
+        let patCount = parseInt(localStorage.getItem('boykisser_pats')) || 0;
+        document.getElementById('pat-count').innerText = patCount;
+
+        const messages = [
+            "eep! headpats! :3",
+            "you like petting boykissers, don't you? :p",
+            "purrrrrr~ uwu",
+            "so warm and cozy! 💖",
+            "mrehehehe! :3",
+            "more headpats please! >w<"
+        ];
+
+        const meowSounds = ['boykisser.mp3', 'cat.mp3', 'meow2.mp3'];
+
         function petTheCat() {
             patCount++;
             localStorage.setItem('boykisser_pats', patCount);
             document.getElementById('pat-count').innerText = patCount;
+            
             const randomMsg = messages[Math.floor(Math.random() * messages.length)];
             document.getElementById('pet-message').innerText = randomMsg;
+
+            // Pick a random meow sound and play it with error catching
+            const randomMeow = meowSounds[Math.floor(Math.random() * meowSounds.length)];
+            console.log("attempting to play:", randomMeow);
+            
+            const meowAudio = new Audio(randomMeow);
+            meowAudio.volume = 1.0;
+            meowAudio.play().then(() => {
+                console.log("played successfully!");
+            }).catch(e => {
+                console.log("audio play error (browser might be blocking or path is wrong):", e);
+            });
         }
+
+        renderTodos();
+        renderVideoPlaylist();
+        renderAudioPlaylist();
 
         renderTodos();
         renderVideoPlaylist();
