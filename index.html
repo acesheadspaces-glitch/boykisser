@@ -54,14 +54,14 @@
             position: absolute;
             font-size: 1.1rem;
             font-weight: 700;
-            color: rgba(216, 112, 147, 0.35);
+            color: rgba(216, 112, 147, 0.4);
             user-select: none;
             white-space: nowrap;
-            animation: floatAround 18s linear infinite;
+            animation: floatAround 14s linear infinite;
         }
 
         body.dark-mode .space-text {
-            color: rgba(255, 182, 193, 0.25);
+            color: rgba(255, 182, 193, 0.3);
         }
 
         @keyframes floatAround {
@@ -81,7 +81,28 @@
             }
         }
 
-        /* ensure content sits above the floating space background */
+        /* --- click vfx sparkle effect --- */
+        .click-sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: sparkleBurst 0.6s ease-out forwards;
+            z-index: 9999;
+            user-select: none;
+        }
+
+        @keyframes sparkleBurst {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -120%) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* ensure content sits above space background */
         header, .main-layout {
             position: relative;
             z-index: 1;
@@ -510,6 +531,53 @@
     </div>
 
     <script>
+        // --- cute browser sfx (web audio api pop) ---
+        let audioCtx = null;
+        function playPopSfx() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                // cute upward pitch blip
+                osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
+
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch(e) {
+                // audio context blocked until user interaction
+            }
+        }
+
+        // --- click vfx sparkle & sfx listener ---
+        window.addEventListener('click', function(e) {
+            playPopSfx();
+
+            // create floating sparkle emoji at click position
+            const sparkle = document.createElement('div');
+            sparkle.className = 'click-sparkle';
+            const icons = ['💖', '✨', '🐾', '🩷', ':3'];
+            sparkle.innerText = icons[Math.floor(Math.random() * icons.length)];
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 600);
+        });
+
         // --- floating space text generator ---
         const spacePhrases = [
             "you like kissing boys, don't you? :3",
@@ -521,7 +589,9 @@
             "purrrrr~",
             "silly little creature >w<",
             "maximum comfy vibes",
-            "oopsie :p"
+            "oopsie :p",
+            "kissing boys all day :3",
+            "so true bestie OwO"
         ];
 
         function createFloatingText() {
@@ -535,7 +605,7 @@
             // random horizontal start and end positions
             const startX = Math.random() * 90 + 'vw';
             const endX = (parseFloat(startX) + (Math.random() * 30 - 15)) + 'vw';
-            const duration = Math.random() * 8 + 14; // 14 to 22 seconds
+            const duration = Math.random() * 6 + 12; // 12 to 18 seconds
 
             el.style.setProperty('--start-x', startX);
             el.style.setProperty('--end-x', endX);
@@ -549,11 +619,10 @@
             }, duration * 1000);
         }
 
-        // spawn floating texts periodically
-        setInterval(createFloatingText, 2500);
-        // generate a few right away
-        for(let i = 0; i < 5; i++) {
-            setTimeout(createFloatingText, i * 600);
+        // spawn floating texts frequently
+        setInterval(createFloatingText, 1800);
+        for(let i = 0; i < 7; i++) {
+            setTimeout(createFloatingText, i * 400);
         }
 
         function switchTab(tabName) {
