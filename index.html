@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -307,8 +307,7 @@
             try {
                 const isWinter = document.body.classList.contains('winter-mode');
                 if (isWinter) {
-                    // Play custom audiomass-output.mp3 sound file for winter mode clicks! ✨
-                    const winterSfx = new Audio('audiomass-output.mp3');
+                    const winterSfx = new Audio(audiomass-output.mp3);
                     winterSfx.volume = 0.6;
                     winterSfx.play().catch(() => {});
                     return;
