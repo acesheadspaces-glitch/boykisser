@@ -174,7 +174,7 @@
         .video-container iframe, .video-container video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
         .pet-img {
-            width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px solid var(--pastel-pink);
+width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px solid var(--pastel-pink);
             cursor: pointer; animation: floatCat 3s ease-in-out infinite; user-select: none;
             box-shadow: 0 4px 15px rgba(255, 179, 198, 0.4); transition: transform 0.2s;
         }
@@ -300,7 +300,7 @@
                 <div class="playlist" id="video-playlist"></div>
             </div>
 
-            <!-- FNF Original Port Card -->
+            <!-- FNF Original Port Card (Chromebook Friendly) -->
             <div id="fnf-card" class="card tab-content">
                 <h2>🎤 friday night funkin' html port :3</h2>
                 <p style="margin-bottom: 15px; font-size: 0.95rem; color: #8c6d73;">the full web port running right inside your dashboard, owo!</p>
@@ -313,7 +313,7 @@
 
                 <div id="fnf-iframe-box" style="display: none; width: 100%;">
                   <iframe 
-                    src="https://neruvy.github.io/Funkin-HTML-Port/" 
+                    src="https://kdata1.com/2020/10/fnf/" 
                     width="100%" 
                     height="600" 
                     style="border: 3px solid #ffb3c6; border-radius: 16px; background: #000; box-shadow: 0 8px 32px rgba(255, 179, 198, 0.4);" 
@@ -505,7 +505,7 @@
         }
 
         let videoQueue = JSON.parse(localStorage.getItem('boykisser_video_queue')) || [
-            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser dancing for 1 hour and 50 seconds 🐾✨' }
+            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser chippi chappa!! 🐾 :3' }
         ];
         function saveVideoQueue() { localStorage.setItem('boykisser_video_queue', JSON.stringify(videoQueue)); }
 
@@ -606,3 +606,4 @@
     </script>
 </body>
 </html>
+                const targetUrl = `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos
