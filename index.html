@@ -305,28 +305,26 @@
         let audioCtx = null;
         function playPopSfx() {
             try {
+                const isWinter = document.body.classList.contains('winter-mode');
+                if (isWinter) {
+                    // Play custom audiomass-output.mp3 sound file for winter mode clicks! ✨
+                    const winterSfx = new Audio('audiomass-output.mp3');
+                    winterSfx.volume = 0.6;
+                    winterSfx.play().catch(() => {});
+                    return;
+                }
+
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
-                const isWinter = document.body.classList.contains('winter-mode');
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                if (isWinter) {
-                    osc.type = 'triangle';
-                    const notes = [880, 987.77, 1174.66, 1318.51, 1567.98];
-                    osc.frequency.setValueAtTime(notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
-                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-                    osc.connect(gain); gain.connect(audioCtx.destination);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.35);
-                } else {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(350, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-                    osc.connect(gain); gain.connect(audioCtx.destination);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
-                }
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.08);
             } catch(e) {}
         }
 
