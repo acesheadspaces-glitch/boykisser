@@ -457,7 +457,7 @@
 
     <header>
         <h1>🐾 boykisser pastel dreamland :3</h1>
-        <p class="subtitle">error 153 defeated! enjoy your cozy videos & music! :p</p>
+        <p class="subtitle">search, pick, and vibe with your cozy videos! :p</p>
     </header>
 
     <div class="main-layout">
@@ -507,11 +507,17 @@
 
             <!-- video player card -->
             <div id="video-card" class="card tab-content">
-                <h2>🎥 boykisser video playlist</h2>
+                <h2>🎥 boykisser youtube browser</h2>
+                
+                <!-- YouTube Search Bar -->
                 <div class="playlist-input">
-                    <input type="text" id="yt-link-input" placeholder="paste youtube link (e.g. youtube.com/watch?v=...)">
-                    <button class="action-btn" onclick="addYouTubeVideo()">add youtube video :3</button>
+                    <input type="text" id="yt-search-query" placeholder="search any YouTube video... :3" onkeydown="if(event.key === 'Enter') searchYouTubeVideos()">
+                    <button class="action-btn" onclick="searchYouTubeVideos()">search youtube owo</button>
                 </div>
+
+                <!-- Search Results Picker Queue -->
+                <div id="search-results" class="playlist" style="margin-bottom: 15px; display: none;"></div>
+
                 <div class="media-uploader">
                     <label for="mp4-upload">or upload local .mp4 video files:</label>
                     <input type="file" id="mp4-upload" accept="video/mp4" multiple>
@@ -521,7 +527,7 @@
                 <div class="video-container" id="video-display-container">
                     <iframe id="yt-player" width="100%" height="100%" style="position: absolute; top: 0; left: 0; border: none; display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <video id="local-video-player" controls style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; display: none;"></video>
-                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">select or add a video to play! :p</p>
+                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">search or add a video to play! :p</p>
                 </div>
                 
                 <h3 style="margin-top: 15px;">video queue</h3>
@@ -655,10 +661,9 @@
             const randomMsg = petMessages[Math.floor(Math.random() * petMessages.length)];
             document.getElementById('pet-message').innerText = randomMsg;
 
-            // Play randomized meow sound if files are available
             const randomAudio = meowSounds[Math.floor(Math.random() * meowSounds.length)];
             const sound = new Audio(randomAudio);
-            sound.play().catch(e => {}); // Ignore if audio file hasn't been uploaded/found yet
+            sound.play().catch(e => {});
         }
 
         // --- To-Do List Logic ---
@@ -677,30 +682,55 @@
             input.value = '';
         }
 
-        // --- Helper to Extract YouTube Video ID ---
-        function extractYouTubeID(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
+        // --- YouTube Search Browser API Integration ---
+        async function searchYouTubeVideos() {
+            const query = document.getElementById('yt-search-query').value.trim();
+            if (!query) return;
+
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.style.display = 'flex';
+            resultsContainer.innerHTML = '<div class="playlist-item" style="justify-content: center; font-style: italic;">searching for cozy videos... :3</div>';
+
+            try {
+                const response = await fetch(`https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos`);
+                const data = await response.json();
+                
+                resultsContainer.innerHTML = '';
+                
+                if (!data.items || data.items.length === 0) {
+                    resultsContainer.innerHTML = '<div class="playlist-item" style="justify-content: center;">no videos found, uwu~ try another search! :p</div>';
+                    return;
+                }
+
+                // Show top 5 search results to pick from
+                data.items.slice(0, 5).forEach(video => {
+                    const videoId = video.url ? video.url.split('v=')[1] : '';
+                    if (!videoId) return;
+
+                    const safeTitle = video.title.replace(/"/g, '&quot;').replace(/'/g, '');
+                    const div = document.createElement('div');
+                    div.className = 'playlist-item';
+                    div.innerHTML = `
+                        <span style="flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">📺 ${video.title}</span>
+                        <button class="action-btn" style="padding: 4px 12px; font-size: 0.85rem; flex-shrink: 0;" onclick="addSearchedVideo('${videoId}', '${safeTitle}')">pick! :3</button>
+                    `;
+                    resultsContainer.appendChild(div);
+                });
+            } catch (e) {
+                resultsContainer.innerHTML = '<div class="playlist-item" style="justify-content: center;">oopsie! couldn t load search results right now :c</div>';
+            }
+        }
+
+        function addSearchedVideo(videoId, title) {
+            videoQueue.push({ type: 'youtube', id: videoId, title: title });
+            renderVideoPlaylist();
+            playVideoItem(videoQueue.length - 1);
+            document.getElementById('search-results').style.display = 'none';
+            document.getElementById('yt-search-query').value = '';
         }
 
         // --- YouTube & Local Video Queue Player ---
         let videoQueue = [];
-
-        function addYouTubeVideo() {
-            const input = document.getElementById('yt-link-input');
-            const url = input.value.trim();
-            const videoId = extractYouTubeID(url);
-
-            if (!videoId) {
-                alert("oopsie! that doesn't look like a valid YouTube link :p try again!");
-                return;
-            }
-
-            videoQueue.push({ type: 'youtube', id: videoId, title: 'YouTube Video (' + videoId + ')' });
-            input.value = '';
-            renderVideoPlaylist();
-        }
 
         function playVideoItem(index) {
             const item = videoQueue[index];
@@ -723,7 +753,6 @@
                 localPlayer.play();
             }
 
-            // Highlight active playlist item
             document.querySelectorAll('#video-playlist .playlist-item').forEach((el, i) => {
                 if (i === index) el.classList.add('playing');
                 else el.classList.remove('playing');
@@ -738,7 +767,7 @@
                 const div = document.createElement('div');
                 div.className = 'playlist-item';
                 div.innerHTML = `
-                    <span onclick="playVideoItem(${index})" style="flex-grow: 1; cursor: pointer;">✨ ${item.title}</span>
+                    <span onclick="playVideoItem(${index})" style="flex-grow: 1; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">✨ ${item.title}</span>
                     <button class="delete-btn" onclick="videoQueue.splice(${index}, 1); renderVideoPlaylist();">x</button>
                 `;
                 container.appendChild(div);
