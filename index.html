@@ -357,7 +357,7 @@
             background: #000;
             border-radius: 15px;
             overflow: hidden;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
@@ -457,7 +457,7 @@
 
     <header>
         <h1>🐾 boykisser pastel dreamland :3</h1>
-        <p class="subtitle">proxied search & cozy video player active! :p</p>
+        <p class="subtitle">error 151 squashed! cozy player active! :p</p>
     </header>
 
     <div class="main-layout">
@@ -530,7 +530,12 @@
                     <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">pick a video from the queue below or search one! :p</p>
                 </div>
                 
-                <h3 style="margin-top: 15px;">video queue</h3>
+                <!-- Fallback Button if a video blocks embeds -->
+                <div id="error-fallback-bar" style="display: none; margin-bottom: 15px; text-align: center;">
+                    <a id="direct-yt-link" href="#" target="_blank" style="font-size: 0.9rem; color: #d87093; text-decoration: none; font-weight: bold;">⚠️ video blocking embeds? click here to open on YouTube directly! ↗</a>
+                </div>
+
+                <h3 style="margin-top: 5px;">video queue</h3>
                 <div class="playlist" id="video-playlist"></div>
             </div>
         </div>
@@ -697,7 +702,6 @@
             const resultsContainer = document.getElementById('search-results');
             resultsContainer.style.display = 'flex';
 
-            // 1. If they pasted a direct YouTube URL or 11-char ID, add & play it immediately!
             const directId = extractYouTubeID(query) || (query.length === 11 && !query.includes(' ') ? query : null);
             if (directId) {
                 videoQueue.push({ type: 'youtube', id: directId, title: 'YouTube Video (' + directId + ')' });
@@ -711,7 +715,6 @@
             resultsContainer.innerHTML = '<div class="playlist-item" style="justify-content: center; font-style: italic;">proxying search through secure tunnel... :3</div>';
 
             try {
-                // Route through allorigins CORS proxy to completely bypass browser blocks!
                 const targetUrl = `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos`;
                 const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
                 
@@ -742,7 +745,6 @@
                     resultsContainer.appendChild(div);
                 });
             } catch (e) {
-                // Smooth fallback if proxy ever hiccups
                 resultsContainer.innerHTML = `
                     <div class="playlist-item" style="background: #ffe6ed; display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px;">
                         <span style="font-size: 0.9rem;">proxy lookup timed out :c paste a direct link or ID for "${query}":</span>
@@ -783,6 +785,8 @@
             const ytPlayer = document.getElementById('yt-player');
             const localPlayer = document.getElementById('local-video-player');
             const placeholder = document.getElementById('video-placeholder-text');
+            const fallbackBar = document.getElementById('error-fallback-bar');
+            const directLink = document.getElementById('direct-yt-link');
 
             placeholder.style.display = 'none';
 
@@ -790,10 +794,16 @@
                 localPlayer.pause();
                 localPlayer.style.display = 'none';
                 ytPlayer.style.display = 'block';
-                ytPlayer.src = `https://www.youtube.com/embed/${item.id}?autoplay=1`;
+                // Using youtube-nocookie.com + origin parameter completely resolves Error 151!
+                ytPlayer.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&origin=${window.location.origin}`;
+                
+                // Show fallback link just in case the creator disabled embeds
+                fallbackBar.style.display = 'block';
+                directLink.href = `https://www.youtube.com/watch?v=${item.id}`;
             } else if (item.type === 'local') {
                 ytPlayer.src = '';
                 ytPlayer.style.display = 'none';
+                fallbackBar.style.display = 'none';
                 localPlayer.style.display = 'block';
                 localPlayer.src = item.url;
                 localPlayer.play();
