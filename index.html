@@ -33,7 +33,6 @@
             position: relative;
         }
 
-        /* --- floating background space texts --- */
         .floating-space { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
         .space-text {
             position: absolute; font-size: 1.1rem; font-weight: 700;
@@ -47,7 +46,6 @@
             100% { transform: translate(var(--end-x), -10vh) rotate(360deg) scale(1.1); opacity: 0; }
         }
 
-        /* --- falling snowflakes overlay (winter mode) --- */
         .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9998; overflow: hidden; display: none; }
         body.winter-mode .snow-container { display: block; }
         .snowflake {
@@ -61,7 +59,6 @@
             100% { transform: translateY(105vh) translateX(-15px) rotate(360deg); opacity: 0.4; }
         }
 
-        /* --- click vfx sparkle --- */
         .click-sparkle {
             position: fixed; pointer-events: none; font-size: 1.5rem;
             animation: sparkleBurst 0.6s ease-out forwards; z-index: 9999; user-select: none;
@@ -73,7 +70,6 @@
 
         header, .main-layout { position: relative; z-index: 1; }
 
-        /* --- dark & winter mode themes --- */
         body.dark-mode { background: linear-gradient(135deg, #1a1118 0%, #251622 50%, #150d1a) !important; color: #ffb6c1 !important; }
         body.winter-mode { background: linear-gradient(135deg, #162238 0%, #241934 50%, #182b3a) !important; color: #ffe5ec !important; }
 
@@ -149,7 +145,6 @@
         .playlist-item.playing { border: 2px solid var(--pastel-pink-dark); background: #ffe6ed; font-weight: bold; }
         .delete-btn { background: #ff6b6b; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
 
-        /* --- video player container + christmas lights frame --- */
         .video-wrapper { position: relative; padding: 8px; border-radius: 20px; margin-bottom: 10px; transition: all 0.3s ease; }
         body.winter-mode .video-wrapper {
             background: repeating-linear-gradient(45deg, #ff6b8b, #ff6b8b 15px, #7ae582 15px, #7ae582 30px, #ffd166 30px, #ffd166 45px, #72efdd 45px, #72efdd 60px);
@@ -174,7 +169,7 @@
         .video-container iframe, .video-container video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
         .pet-img {
-width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px solid var(--pastel-pink);
+            width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px solid var(--pastel-pink);
             cursor: pointer; animation: floatCat 3s ease-in-out infinite; user-select: none;
             box-shadow: 0 4px 15px rgba(255, 179, 198, 0.4); transition: transform 0.2s;
         }
@@ -299,7 +294,6 @@ width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px
                 <h3 style="margin-top: 5px;">video queue</h3>
                 <div class="playlist" id="video-playlist"></div>
             </div>
-
             <!-- FNF Original Port Card (Chromebook Friendly) -->
             <div id="fnf-card" class="card tab-content">
                 <h2>🎤 friday night funkin' html port :3</h2>
@@ -313,7 +307,7 @@ width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px
 
                 <div id="fnf-iframe-box" style="display: none; width: 100%;">
                   <iframe 
-                    src="https://kdata1.com/2020/10/fnf/" 
+                    src="https://ubg98.github.io/friday-night-funkin/" 
                     width="100%" 
                     height="600" 
                     style="border: 3px solid #ffb3c6; border-radius: 16px; background: #000; box-shadow: 0 8px 32px rgba(255, 179, 198, 0.4);" 
@@ -505,7 +499,7 @@ width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px
         }
 
         let videoQueue = JSON.parse(localStorage.getItem('boykisser_video_queue')) || [
-            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser chippi chappa!! 🐾 :3' }
+            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser dancing for 1 hour and 50 seconds 🐾✨' }
         ];
         function saveVideoQueue() { localStorage.setItem('boykisser_video_queue', JSON.stringify(videoQueue)); }
 
@@ -606,4 +600,3 @@ width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px
     </script>
 </body>
 </html>
-            
