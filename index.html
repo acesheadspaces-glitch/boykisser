@@ -292,6 +292,91 @@
 
         body.dark-mode .tab-btn, body.dark-mode .theme-btn,
         body.winter-mode .
+<body>
+
+    <!-- falling snow container (active in winter mode!) -->
+    <div class="snow-container" id="snow-container"></div>
+
+    <!-- floating background space texts -->
+    <div class="floating-space" id="space-container"></div>
+
+    <header>
+        <h1>🐾 boykisser pastel dreamland :3</h1>
+        <p class="subtitle">boykisser dance party edition! :p</p>
+    </header>
+
+    <div class="main-layout">
+        <!-- persistent sidebar -->
+        <div class="sidebar">
+            <div class="card">
+                <h2>✨ cozy little tasks</h2>
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="add a silly task... :3" onkeydown="if(event.key === 'Enter') addTodo()">
+                    <button class="action-btn" onclick="addTodo()">add</button>
+                </div>
+                <ul class="todo-list" id="todo-list"></ul>
+            </div>
+
+            <div class="card">
+                <h2>🐱 pet the boykisser!</h2>
+                <div class="pet-card">
+                    <img src="boykisser.png" alt="boykisser pet" class="pet-img" onclick="petTheCat()">
+                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 10px;">click me for headpats! :3</p>
+                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">headpats given: <span id="pat-count">0</span> 🐾</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- main workspace -->
+        <div class="workspace">
+            <div class="nav-tabs">
+                <div class="nav-buttons-group">
+                    <button class="tab-btn active" onclick="switchTab('music', this)">🎵 music jukebox</button>
+                    <button class="tab-btn" onclick="switchTab('video', this)">🎥 videos & yt</button>
+                </div>
+                <div class="theme-buttons-group">
+                    <button id="theme-pastel" class="theme-btn active" onclick="setTheme('pastel')">🌸 pastel</button>
+                    <button id="theme-dark" class="theme-btn" onclick="setTheme('dark')">🌙 dark</button>
+                    <button id="theme-winter" class="theme-btn" onclick="setTheme('winter')">❄️ winter :3</button>
+                </div>
+            </div>
+
+            <!-- music player card -->
+            <div id="music-card" class="card tab-content active">
+                <h2>🎧 custom mp3 music jukebox</h2>
+                <div class="media-uploader">
+                    <label for="mp3-upload">upload your mp3 files (.mp3):</label>
+                    <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
+                </div>
+                <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
+                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">no song playing yet, uwu~ :3</p>
+                <h3>playlist queue</h3>
+                <div class="playlist" id="audio-playlist"></div>
+            </div>
+
+            <!-- video player card -->
+            <div id="video-card" class="card tab-content">
+                <h2>🎥 boykisser youtube browser</h2>
+                
+                <!-- YouTube Search / Link Bar -->
+                <div class="playlist-input">
+                    <input type="text" id="yt-search-query" placeholder="search YouTube OR paste any video link... :3" onkeydown="if(event.key === 'Enter') searchYouTubeVideos()">
+                    <button class="action-btn" onclick="searchYouTubeVideos()">search / add video owo</button>
+                </div>
+
+                <!-- Search Results Picker Queue -->
+                <div id="search-results" class="playlist" style="margin-bottom: 15px; display: none;"></div>
+
+                <div class="media-uploader">
+                    <label for="mp4-upload">or upload local .mp4 video files:</label>
+                    <input type="file" id="mp4-upload" accept="video/mp4" multiple>
+                </div>
+                
+                <!-- YouTube & Video Embed Container with Holiday Lights Border -->
+                <div class="video-wrapper">
+                    <!-- Top Fairy Lights Row -->
+                    <div
+
 
 
      
