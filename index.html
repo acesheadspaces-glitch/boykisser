@@ -376,6 +376,105 @@
                 <div class="video-wrapper">
                     <!-- Top Fairy Lights Row -->
                     <div
+    <script>
+        // --- cute browser sfx (supports festive jingle chimes in winter mode!) ---
+        let audioCtx = null;
+        function playPopSfx() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const isWinter = document.body.classList.contains('winter-mode');
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (isWinter) {
+                    // Festive crystal bell chime sound effect! ✨🎄
+                    osc.type = 'triangle';
+                    const notes = [880, 987.77, 1174.66, 1318.51, 1567.98];
+                    const freq = notes[Math.floor(Math.random() * notes.length)];
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else {
+                    // Regular cute pop
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
+
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                }
+            } catch(e) {}
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('pet-img')) {
+                playPopSfx();
+            }
+
+            const sparkle = document.createElement('div');
+            sparkle.className = 'click-sparkle';
+            const isWinter = document.body.classList.contains('winter-mode');
+            const icons = isWinter ? ['❄️', '🎄', '✨', '☃️', ':3'] : ['💖', '✨', '🐾', '🩷', ':3'];
+            sparkle.innerText = icons[Math.floor(Math.random() * icons.length)];
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 600);
+        });
+
+        // --- falling snow generator for winter mode! ---
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 45; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+        createSnowflakes();
+
+        // --- 3-way theme switcher (Pastel, Dark, Winter) ---
+        function setTheme(themeName) {
+            document.body.classList.remove('dark-mode', 'winter-mode');
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (themeName === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-dark').classList.add('active');
+            } else if (themeName === 'winter') {
+                document.body.classList.add('winter-mode');
+                document.getElementById('theme-winter').classList.add('active');
+            } else {
+                document.getElementById('theme-pastel').
 
 
 
