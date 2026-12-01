@@ -60,7 +60,7 @@
             animation: floatAround 14s linear infinite;
         }
 
-        body.dark-mode .space-text {
+        body.dark-mode .space-text, body.winter-mode .space-text {
             color: rgba(255, 182, 193, 0.3);
         }
 
@@ -78,6 +78,47 @@
             100% {
                 transform: translate(var(--end-x), -10vh) rotate(360deg) scale(1.1);
                 opacity: 0;
+            }
+        }
+
+        /* --- falling snowflakes overlay (winter mode!) --- */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+            display: none;
+        }
+
+        body.winter-mode .snow-container {
+            display: block;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -30px;
+            color: white;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 12px #ffb3c6;
+            animation: snowFall linear infinite;
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translateY(-30px) translateX(0) rotate(0deg);
+                opacity: 0.95;
+            }
+            50% {
+                transform: translateY(50vh) translateX(20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-15px) rotate(360deg);
+                opacity: 0.4;
             }
         }
 
@@ -108,49 +149,65 @@
             z-index: 1;
         }
 
-        /* --- dark mode styles for the whole site, owo! --- */
+        /* --- dark mode styles --- */
         body.dark-mode {
             background: linear-gradient(135deg, #1a1118 0%, #251622 50%, #150d1a) !important;
             color: #ffb6c1 !important;
         }
 
-        body.dark-mode .card {
+        /* --- winter mode styles --- */
+        body.winter-mode {
+            background: linear-gradient(135deg, #162238 0%, #241934 50%, #182b3a) !important;
+            color: #ffe5ec !important;
+        }
+
+        body.dark-mode .card, body.winter-mode .card {
             background: rgba(30, 20, 28, 0.9) !important;
             border: 3px solid #3d2636 !important;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         }
 
-        body.dark-mode h2, body.dark-mode h1 {
+        body.winter-mode .card {
+            background: rgba(24, 34, 54, 0.88) !important;
+            border: 3px solid #6c8ebf !important;
+            box-shadow: 0 8px 32px rgba(173, 216, 230, 0.25);
+        }
+
+        body.dark-mode h2, body.dark-mode h1,
+        body.winter-mode h2, body.winter-mode h1 {
             color: #ffb6c1 !important;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
         }
 
-        body.dark-mode p.subtitle, body.dark-mode label, body.dark-mode .pet-card p {
+        body.dark-mode p.subtitle, body.dark-mode label, body.dark-mode .pet-card p,
+        body.winter-mode p.subtitle, body.winter-mode label, body.winter-mode .pet-card p {
             color: #e0bbe4 !important;
         }
 
-        body.dark-mode input[type="text"] {
+        body.dark-mode input[type="text"], body.winter-mode input[type="text"] {
             background: #2a1b26 !important;
             color: #ffb6c1 !important;
             border: 2px solid #5a3d52 !important;
         }
 
-        body.dark-mode .playlist-item, body.dark-mode ul.todo-list li {
+        body.dark-mode .playlist-item, body.dark-mode ul.todo-list li,
+        body.winter-mode .playlist-item, body.winter-mode ul.todo-list li {
             background: rgba(42, 27, 38, 0.9) !important;
             border: 1px solid #5a3d52 !important;
             color: #ffb6c1 !important;
         }
 
-        body.dark-mode .playlist-item:hover {
+        body.dark-mode .playlist-item:hover, body.winter-mode .playlist-item:hover {
             background: #4a3045 !important;
         }
 
-        body.dark-mode .playlist-item.playing {
+        body.dark-mode .playlist-item.playing, body.winter-mode .playlist-item.playing {
             background: #5a3d52 !important;
             border: 2px solid #ffb6c1 !important;
         }
 
-        body.dark-mode ul.todo-list li.completed span {
+        body.dark-mode ul.todo-list li.completed span,
+        body.winter-mode ul.todo-list li.completed span {
             color: #8c6d73 !important;
         }
 
@@ -211,16 +268,16 @@
             margin-bottom: 5px;
         }
 
-        .nav-buttons-group {
+        .nav-buttons-group, .theme-buttons-group {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .tab-btn, #theme-toggle {
+        .tab-btn, .theme-btn {
             background-color: var(--pastel-pink-light);
             border: 2px solid var(--pastel-pink);
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 20px;
             font-weight: 700;
             color: var(--text-color);
@@ -229,20 +286,24 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        .tab-btn:hover, .tab-btn.active, #theme-toggle:hover {
+        .tab-btn:hover, .tab-btn.active, .theme-btn:hover, .theme-btn.active {
             background-color: var(--pastel-pink-dark);
             color: white;
             transform: translateY(-2px);
             box-shadow: var(--shadow);
         }
 
-        body.dark-mode .tab-btn, body.dark-mode #theme-toggle {
+        body.dark-mode .tab-btn, body.dark-mode .theme-btn,
+        body.winter-mode .tab-btn, body.winter-mode .theme-btn {
             background-color: #2a1b26 !important;
             border: 2px solid #5a3d52 !important;
             color: #ffb6c1 !important;
         }
 
-        body.dark-mode .tab-btn:hover, body.dark-mode .tab-btn.active, body.dark-mode #theme-toggle:hover {
+        body.dark-mode .tab-btn:hover, body.dark-mode .tab-btn.active,
+        body.dark-mode .theme-btn:hover, body.dark-mode .theme-btn.active,
+        body.winter-mode .tab-btn:hover, body.winter-mode .tab-btn.active,
+        body.winter-mode .theme-btn:hover, body.winter-mode .theme-btn.active {
             background-color: #5a3d52 !important;
             color: white !important;
         }
@@ -350,14 +411,77 @@
             font-size: 0.8rem;
         }
 
+        /* --- video player container + christmas lights frame --- */
+        .video-wrapper {
+            position: relative;
+            padding: 8px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        body.winter-mode .video-wrapper {
+            background: repeating-linear-gradient(
+                45deg,
+                #ff6b8b,
+                #ff6b8b 15px,
+                #7ae582 15px,
+                #7ae582 30px,
+                #ffd166 30px,
+                #ffd166 45px,
+                #72efdd 45px,
+                #72efdd 60px
+            );
+            box-shadow: 0 0 22px rgba(255, 179, 198, 0.65), 0 0 35px rgba(114, 239, 221, 0.45);
+            animation: holidayGlow 2.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes holidayGlow {
+            0% {
+                box-shadow: 0 0 18px rgba(255, 107, 139, 0.7), 0 0 30px rgba(255, 209, 102, 0.4);
+            }
+            100% {
+                box-shadow: 0 0 24px rgba(122, 229, 130, 0.75), 0 0 38px rgba(114, 239, 221, 0.55);
+            }
+        }
+
+        .christmas-lights-string {
+            display: none;
+            position: absolute;
+            inset: -6px;
+            pointer-events: none;
+            z-index: 10;
+            justify-content: space-around;
+        }
+
+        body.winter-mode .christmas-lights-string {
+            display: flex;
+        }
+
+        .light-bulb {
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: bulbTwinkle 1.2s infinite alternate;
+        }
+
+        .light-bulb:nth-child(4n+1) { background: #ff5964; box-shadow: 0 0 12px #ff5964; animation-delay: 0s; }
+        .light-bulb:nth-child(4n+2) { background: #6bf178; box-shadow: 0 0 12px #6bf178; animation-delay: 0.3s; }
+        .light-bulb:nth-child(4n+3) { background: #ffe74c; box-shadow: 0 0 12px #ffe74c; animation-delay: 0.6s; }
+        .light-bulb:nth-child(4n+4) { background: #ff99c8; box-shadow: 0 0 12px #ff99c8; animation-delay: 0.9s; }
+
+        @keyframes bulbTwinkle {
+            0% { opacity: 0.45; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
         .video-container {
             position: relative;
             width: 100%;
             padding-bottom: 56.25%;
             background: #000;
-            border-radius: 15px;
+            border-radius: 14px;
             overflow: hidden;
-            margin-bottom: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
@@ -452,12 +576,15 @@
 </head>
 <body>
 
+    <!-- falling snow container (active in winter mode!) -->
+    <div class="snow-container" id="snow-container"></div>
+
     <!-- floating background space texts -->
     <div class="floating-space" id="space-container"></div>
 
     <header>
         <h1>🐾 boykisser pastel dreamland :3</h1>
-        <p class="subtitle">error 151 squashed! cozy player active! :p</p>
+        <p class="subtitle">boykisser dance party edition! :p</p>
     </header>
 
     <div class="main-layout">
@@ -489,7 +616,11 @@
                     <button class="tab-btn active" onclick="switchTab('music', this)">🎵 music jukebox</button>
                     <button class="tab-btn" onclick="switchTab('video', this)">🎥 videos & yt</button>
                 </div>
-                <button id="theme-toggle" onclick="toggleDarkMode()">🌙 dark mode :3</button>
+                <div class="theme-buttons-group">
+                    <button id="theme-pastel" class="theme-btn active" onclick="setTheme('pastel')">🌸 pastel</button>
+                    <button id="theme-dark" class="theme-btn" onclick="setTheme('dark')">🌙 dark</button>
+                    <button id="theme-winter" class="theme-btn" onclick="setTheme('winter')">❄️ winter :3</button>
+                </div>
             </div>
 
             <!-- music player card -->
@@ -523,11 +654,28 @@
                     <input type="file" id="mp4-upload" accept="video/mp4" multiple>
                 </div>
                 
-                <!-- YouTube & Video Embed Container -->
-                <div class="video-container" id="video-display-container">
-                    <iframe id="yt-player" width="100%" height="100%" style="position: absolute; top: 0; left: 0; border: none; display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <video id="local-video-player" controls style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; display: none;"></video>
-                    <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">pick a video from the queue below or search one! :p</p>
+                <!-- YouTube & Video Embed Container with Holiday Lights Border -->
+                <div class="video-wrapper">
+                    <!-- Top Fairy Lights Row -->
+                    <div class="christmas-lights-string" style="top: -8px; bottom: auto;">
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                    </div>
+                    <!-- Bottom Fairy Lights Row -->
+                    <div class="christmas-lights-string" style="bottom: -8px; top: auto;">
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+                    </div>
+
+                    <div class="video-container" id="video-display-container">
+                        <iframe id="yt-player" width="100%" height="100%" style="position: absolute; top: 0; left: 0; border: none; display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <video id="local-video-player" controls style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; display: none;"></video>
+                        <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">pick a video from the queue below or search one! :p</p>
+                    </div>
                 </div>
                 
                 <!-- Fallback Button if a video blocks embeds -->
@@ -542,7 +690,7 @@
     </div>
 
     <script>
-        // --- cute browser sfx ---
+        // --- cute browser sfx (supports festive jingle chimes in winter mode!) ---
         let audioCtx = null;
         function playPopSfx() {
             try {
@@ -552,21 +700,41 @@
                 if (audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
+
+                const isWinter = document.body.classList.contains('winter-mode');
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(350, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
 
-                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                if (isWinter) {
+                    // Festive crystal bell chime sound effect! ✨🎄
+                    osc.type = 'triangle';
+                    const notes = [880, 987.77, 1174.66, 1318.51, 1567.98]; // High bell pitches
+                    const freq = notes[Math.floor(Math.random() * notes.length)];
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
 
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else {
+                    // Regular cute pop
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
+
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                }
             } catch(e) {}
         }
 
@@ -577,7 +745,8 @@
 
             const sparkle = document.createElement('div');
             sparkle.className = 'click-sparkle';
-            const icons = ['💖', '✨', '🐾', '🩷', ':3'];
+            const isWinter = document.body.classList.contains('winter-mode');
+            const icons = isWinter ? ['❄️', '🎄', '✨', '☃️', ':3'] : ['💖', '✨', '🐾', '🩷', ':3'];
             sparkle.innerText = icons[Math.floor(Math.random() * icons.length)];
             sparkle.style.left = e.clientX + 'px';
             sparkle.style.top = e.clientY + 'px';
@@ -585,6 +754,42 @@
             document.body.appendChild(sparkle);
             setTimeout(() => sparkle.remove(), 600);
         });
+
+        // --- falling snow generator for winter mode! ---
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 45; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+        createSnowflakes();
+
+        // --- 3-way theme switcher (Pastel, Dark, Winter) ---
+        function setTheme(themeName) {
+            document.body.classList.remove('dark-mode', 'winter-mode');
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (themeName === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-dark').classList.add('active');
+            } else if (themeName === 'winter') {
+                document.body.classList.add('winter-mode');
+                document.getElementById('theme-winter').classList.add('active');
+            } else {
+                document.getElementById('theme-pastel').classList.add('active');
+            }
+        }
 
         // --- floating space text generator ---
         const spacePhrases = [
@@ -640,12 +845,6 @@
                 document.getElementById('video-card').classList.add('active');
             }
             if (btnElement) btnElement.classList.add('active');
-        }
-
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            document.getElementById('theme-toggle').innerText = isDark ? '☀️ light mode :p' : '🌙 dark mode :3';
         }
 
         // --- Pet Counter & Meow SFX ---
@@ -774,10 +973,9 @@
             document.getElementById('yt-search-query').value = '';
         }
 
-        // --- Pre-loaded Starter Queue ---
+        // --- Boykisser Starter Queue! ---
         let videoQueue = [
-            { type: 'youtube', id: 'jfKfPfyJRdk', title: 'lofi hip hop radio - beats to relax/study to ✨' },
-            { type: 'youtube', id: '0H2vq46764w', title: 'C418 - Blind Spots (Minecraft Volume Beta) 💖' }
+            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser dancing for 1 hour and 50 seconds 🐾✨' }
         ];
 
         function playVideoItem(index) {
@@ -794,10 +992,8 @@
                 localPlayer.pause();
                 localPlayer.style.display = 'none';
                 ytPlayer.style.display = 'block';
-                // Using youtube-nocookie.com + origin parameter completely resolves Error 151!
                 ytPlayer.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&origin=${window.location.origin}`;
                 
-                // Show fallback link just in case the creator disabled embeds
                 fallbackBar.style.display = 'block';
                 directLink.href = `https://www.youtube.com/watch?v=${item.id}`;
             } else if (item.type === 'local') {
