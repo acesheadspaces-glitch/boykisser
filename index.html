@@ -1,840 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>boykisser pastel dreamland :3</title>
-    <!-- Imported Chibi & Rounded Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --pastel-pink: #ffb3c6;
-            --pastel-pink-light: #ffe5ec;
-            --pastel-pink-dark: #ff8fab;
-            --pastel-purple: #e0bbe4;
-            --pastel-blue: #b5ead7;
-            --pastel-yellow: #fff3b0;
-            --text-color: #6a4c51;
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --shadow: 0 8px 32px rgba(255, 179, 198, 0.3);
-        }
+	
+	<meta charset="utf-8">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+	<meta name="description" content="Funkin' HTML Port" />
+	<meta name="keywords" content="fnf, friday night funkin, fnf html, html port, html" />
+	<title>Friday Night Funkin'</title>
+	<meta property="og:locale" content="en-US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Funkin' HTML Port" />
+	<meta property="og:description" content="Friday Night Funkin' is a rhythm game, built using HaxeFlixel for Ludum Dare 47." />
+	
+	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	
+	
+	<link rel="shortcut icon" type="image/png" href="./favicon.png">
+	
+	
+	<script type="text/javascript" src="./Funkin.js"></script>
+	
+	<script>
+		window.addEventListener ("touchmove", function (event) { event.preventDefault (); }, { capture: false, passive: false });
+		if (typeof window.devicePixelRatio != 'undefined' && window.devicePixelRatio > 2) {
+			var meta = document.getElementById ("viewport");
+			meta.setAttribute ('content', 'width=device-width, initial-scale=' + (2 / window.devicePixelRatio) + ', user-scalable=no');
+		}
+	</script>
+	
+	<style>
+		html,body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+		#openfl-content { background: #000000; width: 100%; height: 100%; }
+		@font-face {
+			font-family: '5by7';
+			src: url('assets/fonts/5by7.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/5by7.woff') format('woff'),
+			url('assets/fonts/5by7.ttf') format('truetype'),
+			url('assets/fonts/5by7.svg#5by7') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: '5by7 Bold';
+			src: url('assets/fonts/5by7_b.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/5by7_b.woff') format('woff'),
+			url('assets/fonts/5by7_b.ttf') format('truetype'),
+			url('assets/fonts/5by7_b.svg#5by7%20Bold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Consolas Italic';
+			src: url('assets/fonts/Consolas.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Consolas.woff') format('woff'),
+			url('assets/fonts/Consolas.ttf') format('truetype'),
+			url('assets/fonts/Consolas.svg#Consolas%20Italic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'DS-Digital';
+			src: url('assets/fonts/DS-DIGI.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/DS-DIGI.TTF') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'DS-Digital Bold';
+			src: url('assets/fonts/DS-DIGIB.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/DS-DIGIB.TTF') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'DS-Digital Italic';
+			src: url('assets/fonts/DS-DIGII.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/DS-DIGII.TTF') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'DS-Digital Bold Italic';
+			src: url('assets/fonts/DS-DIGIT.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/DS-DIGIT.TTF') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata Black';
+			src: url('assets/fonts/Inconsolata-Black.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-Black.woff') format('woff'),
+			url('assets/fonts/Inconsolata-Black.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-Black.svg#Inconsolata%20Black') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata Bold';
+			src: url('assets/fonts/Inconsolata-Bold.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-Bold.woff') format('woff'),
+			url('assets/fonts/Inconsolata-Bold.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-Bold.svg#Inconsolata%20Bold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata ExtraBold';
+			src: url('assets/fonts/Inconsolata-ExtraBold.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-ExtraBold.woff') format('woff'),
+			url('assets/fonts/Inconsolata-ExtraBold.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-ExtraBold.svg#Inconsolata%20ExtraBold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata ExtraLight';
+			src: url('assets/fonts/Inconsolata-ExtraLight.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-ExtraLight.woff') format('woff'),
+			url('assets/fonts/Inconsolata-ExtraLight.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-ExtraLight.svg#Inconsolata%20ExtraLight') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata Medium';
+			src: url('assets/fonts/Inconsolata-Medium.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-Medium.woff') format('woff'),
+			url('assets/fonts/Inconsolata-Medium.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-Medium.svg#Inconsolata%20Medium') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata Regular';
+			src: url('assets/fonts/Inconsolata-Regular.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-Regular.woff') format('woff'),
+			url('assets/fonts/Inconsolata-Regular.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-Regular.svg#Inconsolata%20Regular') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Inconsolata SemiBold';
+			src: url('assets/fonts/Inconsolata-SemiBold.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Inconsolata-SemiBold.woff') format('woff'),
+			url('assets/fonts/Inconsolata-SemiBold.ttf') format('truetype'),
+			url('assets/fonts/Inconsolata-SemiBold.svg#Inconsolata%20SemiBold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Pixel Arial 11 Bold';
+			src: url('assets/fonts/pixel.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/pixel.woff') format('woff'),
+			url('assets/fonts/pixel.otf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Quantico-Bold';
+			src: url('assets/fonts/Quantico-Bold.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Quantico-Bold.woff') format('woff'),
+			url('assets/fonts/Quantico-Bold.ttf') format('truetype'),
+			url('assets/fonts/Quantico-Bold.svg#Quantico-Bold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Quantico-BoldItalic';
+			src: url('assets/fonts/Quantico-BoldItalic.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Quantico-BoldItalic.woff') format('woff'),
+			url('assets/fonts/Quantico-BoldItalic.ttf') format('truetype'),
+			url('assets/fonts/Quantico-BoldItalic.svg#Quantico-BoldItalic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Quantico-Italic';
+			src: url('assets/fonts/Quantico-Italic.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Quantico-Italic.woff') format('woff'),
+			url('assets/fonts/Quantico-Italic.ttf') format('truetype'),
+			url('assets/fonts/Quantico-Italic.svg#Quantico-Italic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Quantico';
+			src: url('assets/fonts/Quantico-Regular.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/Quantico-Regular.woff') format('woff'),
+			url('assets/fonts/Quantico-Regular.ttf') format('truetype'),
+			url('assets/fonts/Quantico-Regular.svg#Quantico') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Share Tech Mono';
+			src: url('assets/fonts/ShareTechMono-Regular.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/ShareTechMono-Regular.woff') format('woff'),
+			url('assets/fonts/ShareTechMono-Regular.ttf') format('truetype'),
+			url('assets/fonts/ShareTechMono-Regular.svg#Share%20Tech%20Mono') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'VCR OSD Mono Bold';
+			src: url('assets/fonts/vcr-bold.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/vcr-bold.woff') format('woff'),
+			url('assets/fonts/vcr-bold.ttf') format('truetype'),
+			url('assets/fonts/vcr-bold.svg#VCR%20OSD%20Mono%20Bold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'VCR OSD Mono Bold Italic';
+			src: url('assets/fonts/vcr-bolditalic.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/vcr-bolditalic.woff') format('woff'),
+			url('assets/fonts/vcr-bolditalic.ttf') format('truetype'),
+			url('assets/fonts/vcr-bolditalic.svg#VCR%20OSD%20Mono%20Bold%20Italic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'VCR OSD Mono Italic';
+			src: url('assets/fonts/vcr-italic.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/vcr-italic.woff') format('woff'),
+			url('assets/fonts/vcr-italic.ttf') format('truetype'),
+			url('assets/fonts/vcr-italic.svg#VCR%20OSD%20Mono%20Italic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'VCR OSD Mono';
+			src: url('assets/fonts/vcr.eot?#iefix') format('embedded-opentype'),
+			url('assets/fonts/vcr.woff') format('woff'),
+			url('assets/fonts/vcr.ttf') format('truetype'),
+			url('assets/fonts/vcr.svg#VCR%20OSD%20Mono') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Nokia Cellphone FC Small';
+			src: url('flixel/fonts/nokiafc22.eot?#iefix') format('embedded-opentype'),
+			url('flixel/fonts/nokiafc22.woff') format('woff'),
+			url('flixel/fonts/nokiafc22.ttf') format('truetype'),
+			url('flixel/fonts/nokiafc22.svg#Nokia%20Cellphone%20FC%20Small') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Monsterrat';
+			src: url('flixel/fonts/monsterrat.eot?#iefix') format('embedded-opentype'),
+			url('flixel/fonts/monsterrat.woff') format('woff'),
+			url('flixel/fonts/monsterrat.ttf') format('truetype'),
+			url('flixel/fonts/monsterrat.svg#Monsterrat') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
 
-        /* --- Global Chibi Font Override --- */
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', cursive, sans-serif; letter-spacing: 0.5px; }
-
-        body {
-            background: linear-gradient(135deg, #ffe5ec 0%, #ffcbf2 50%, #e8dff5 100%);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
-            transition: background 0.3s ease, color 0.3s ease;
-            position: relative;
-        }
-
-        .floating-space { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-        .space-text {
-            position: absolute; font-size: 1.1rem; font-weight: 700;
-            color: rgba(216, 112, 147, 0.4); user-select: none; white-space: nowrap;
-            animation: floatAround 14s linear infinite;
-        }
-        body.dark-mode .space-text, body.winter-mode .space-text { color: rgba(255, 182, 193, 0.3); }
-        @keyframes floatAround {
-            0% { transform: translate(var(--start-x), 105vh) rotate(0deg) scale(0.8); opacity: 0; }
-            15%, 85% { opacity: 1; }
-            100% { transform: translate(var(--end-x), -10vh) rotate(360deg) scale(1.1); opacity: 0; }
-        }
-
-        .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9998; overflow: hidden; display: none; }
-        body.winter-mode .snow-container { display: block; }
-        .snowflake {
-            position: absolute; top: -30px; color: white; user-select: none; pointer-events: none;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 12px #ffb3c6;
-            animation: snowFall linear infinite;
-        }
-        @keyframes snowFall {
-            0% { transform: translateY(-30px) translateX(0) rotate(0deg); opacity: 0.95; }
-            50% { transform: translateY(50vh) translateX(20px) rotate(180deg); }
-            100% { transform: translateY(105vh) translateX(-15px) rotate(360deg); opacity: 0.4; }
-        }
-
-        .click-sparkle {
-            position: fixed; pointer-events: none; font-size: 1.5rem;
-            animation: sparkleBurst 0.6s ease-out forwards; z-index: 9999; user-select: none;
-        }
-        @keyframes sparkleBurst {
-            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-            100% { transform: translate(-50%, -120%) scale(1.4); opacity: 0; }
-        }
-
-        header, .main-layout { position: relative; z-index: 1; }
-
-        body.dark-mode { background: linear-gradient(135deg, #1a1118 0%, #251622 50%, #150d1a) !important; color: #ffb6c1 !important; }
-        body.winter-mode { background: linear-gradient(135deg, #162238 0%, #241934 50%, #182b3a) !important; color: #ffe5ec !important; }
-
-        body.dark-mode .card { background: rgba(30, 20, 28, 0.9) !important; border: 3px solid #3d2636 !important; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
-        body.winter-mode .card { background: rgba(24, 34, 54, 0.88) !important; border: 3px solid #6c8ebf !important; box-shadow: 0 8px 32px rgba(173, 216, 230, 0.25); }
-
-        body.dark-mode h2, body.dark-mode h1, body.winter-mode h2, body.winter-mode h1 { color: #ffb6c1 !important; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
-        body.dark-mode p.subtitle, body.dark-mode label, body.dark-mode .pet-card p,
-        body.winter-mode p.subtitle, body.winter-mode label, body.winter-mode .pet-card p { color: #e0bbe4 !important; }
-
-        body.dark-mode input[type="text"], body.winter-mode input[type="text"], body.dark-mode select, body.winter-mode select { background: #2a1b26 !important; color: #ffb6c1 !important; border: 2px solid #5a3d52 !important; }
-        body.dark-mode .playlist-item, body.dark-mode ul.todo-list li,
-        body.winter-mode .playlist-item, body.winter-mode ul.todo-list li { background: rgba(42, 27, 38, 0.9) !important; border: 1px solid #5a3d52 !important; color: #ffb6c1 !important; }
-        body.dark-mode .playlist-item:hover, body.winter-mode .playlist-item:hover { background: #4a3045 !important; }
-        body.dark-mode .playlist-item.playing, body.winter-mode .playlist-item.playing { background: #5a3d52 !important; border: 2px solid #ffb6c1 !important; }
-        body.dark-mode ul.todo-list li.completed span, body.winter-mode ul.todo-list li.completed span { color: #8c6d73 !important; }
-
-        header { text-align: center; margin-bottom: 20px; animation: bounceIn 1s ease; }
-        h1 { font-size: 2.4rem; color: #d87093; text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.6); display: flex; align-items: center; justify-content: center; gap: 10px; }
-        p.subtitle { font-size: 1.1rem; color: #8c6d73; margin-top: 5px; font-weight: 600; }
-
-        .main-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; width: 100%; max-width: 1200px; }
-        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
-
-        .sidebar, .workspace { display: flex; flex-direction: column; gap: 20px; }
-        .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 5px; }
-        .nav-buttons-group, .theme-buttons-group { display: flex; gap: 8px; flex-wrap: wrap; }
-
-        .tab-btn, .theme-btn {
-            background-color: var(--pastel-pink-light); border: 2px solid var(--pastel-pink);
-            padding: 10px 18px; border-radius: 20px; font-weight: 700; color: var(--text-color);
-            cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        .tab-btn:hover, .tab-btn.active, .theme-btn:hover, .theme-btn.active {
-            background-color: var(--pastel-pink-dark); color: white; transform: translateY(-2px); box-shadow: var(--shadow);
-        }
-        body.dark-mode .tab-btn, body.dark-mode .theme-btn, body.winter-mode .tab-btn, body.winter-mode .theme-btn {
-            background-color: #2a1b26 !important; border: 2px solid #5a3d52 !important; color: #ffb6c1 !important;
-        }
-        body.dark-mode .tab-btn:hover, body.dark-mode .tab-btn.active, body.dark-mode .theme-btn:hover, body.dark-mode .theme-btn.active,
-        body.winter-mode .tab-btn:hover, body.winter-mode .tab-btn.active, body.winter-mode .theme-btn:hover, body.winter-mode .theme-btn.active {
-            background-color: #5a3d52 !important; color: white !important;
-        }
-
-        .card {
-            background: var(--card-bg); backdrop-filter: blur(10px); border: 3px solid white;
-            border-radius: 25px; padding: 25px; box-shadow: var(--shadow);
-            animation: fadeIn 0.4s ease; transition: background 0.3s ease, border 0.3s ease;
-        }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        
-        /* Chibi Headings with Paw Accents */
-        h2 { color: #c75b7a; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 700; }
-        h2::before { content: '🐾'; font-size: 1.1rem; }
-
-        .media-uploader, .playlist-input { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-        input[type="text"], input[type="file"], select {
-            padding: 12px 18px; border-radius: 15px; border: 2px solid var(--pastel-pink);
-            outline: none; background: white; color: var(--text-color); font-size: 1rem; width: 100%; font-weight: 600;
-        }
-
-        button.action-btn {
-            background-color: var(--pastel-pink); color: white; border: none;
-            padding: 10px 20px; border-radius: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s;
-        }
-        button.action-btn:hover { background-color: var(--pastel-pink-dark); }
-
-        .playlist { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 15px; padding-right: 5px; }
-        .playlist-item {
-            background: rgba(255, 255, 255, 0.9); padding: 10px 15px; border-radius: 12px;
-            display: flex; justify-content: space-between; align-items: center;
-            border: 1px solid var(--pastel-pink-light); cursor: pointer; transition: background 0.2s; font-weight: 600;
-        }
-        .playlist-item:hover { background: var(--pastel-pink-light); }
-        .playlist-item.playing { border: 2px solid var(--pastel-pink-dark); background: #ffe6ed; font-weight: bold; }
-        .delete-btn { background: #ff6b6b; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
-
-        .video-wrapper { position: relative; padding: 8px; border-radius: 20px; margin-bottom: 10px; transition: all 0.3s ease; }
-        body.winter-mode .video-wrapper {
-            background: repeating-linear-gradient(45deg, #ff6b8b, #ff6b8b 15px, #7ae582 15px, #7ae582 30px, #ffd166 30px, #ffd166 45px, #72efdd 45px, #72efdd 60px);
-            box-shadow: 0 0 22px rgba(255, 179, 198, 0.65), 0 0 35px rgba(114, 239, 221, 0.45);
-            animation: holidayGlow 2.2s ease-in-out infinite alternate;
-        }
-        @keyframes holidayGlow {
-            0% { box-shadow: 0 0 18px rgba(255, 107, 139, 0.7), 0 0 30px rgba(255, 209, 102, 0.4); }
-            100% { box-shadow: 0 0 24px rgba(122, 229, 130, 0.75), 0 0 38px rgba(114, 239, 221, 0.55); }
-        }
-
-        .christmas-lights-string { display: none; position: absolute; inset: -6px; pointer-events: none; z-index: 10; justify-content: space-around; }
-        body.winter-mode .christmas-lights-string { display: flex; }
-        .light-bulb { width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: bulbTwinkle 1.2s infinite alternate; }
-        .light-bulb:nth-child(4n+1) { background: #ff5964; box-shadow: 0 0 12px #ff5964; animation-delay: 0s; }
-        .light-bulb:nth-child(4n+2) { background: #6bf178; box-shadow: 0 0 12px #6bf178; animation-delay: 0.3s; }
-        .light-bulb:nth-child(4n+3) { background: #ffe74c; box-shadow: 0 0 12px #ffe74c; animation-delay: 0.6s; }
-        .light-bulb:nth-child(4n+4) { background: #ff99c8; box-shadow: 0 0 12px #ff99c8; animation-delay: 0.9s; }
-        @keyframes bulbTwinkle { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.15); } }
-
-        .video-container { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .video-container iframe, .video-container video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
-
-        .pet-img {
-            width: 120px; height: 120px; object-fit: cover; border-radius: 20px; border: 3px solid var(--pastel-pink);
-            cursor: pointer; animation: floatCat 3s ease-in-out infinite; user-select: none;
-            box-shadow: 0 4px 15px rgba(255, 179, 198, 0.4); transition: transform 0.2s;
-        }
-        .pet-img:hover { transform: scale(1.08); }
-
-        .todo-input-group { display: flex; gap: 8px; margin-bottom: 15px; }
-        .todo-input-group input { padding: 10px 14px; font-size: 0.95rem; }
-        .todo-input-group button { padding: 10px 15px; }
-
-        ul.todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
-        ul.todo-list li {
-            background: white; padding: 10px 14px; border-radius: 12px; display: flex;
-            justify-content: space-between; align-items: center; border: 1px solid var(--pastel-pink-light); font-size: 0.95rem; font-weight: 600;
-        }
-        ul.todo-list li.completed span { text-decoration: line-through; color: #bfa5ac; }
-        .pet-card { text-align: center; padding: 5px; }
-
-        /* --- Built-in 4-Key Rhythm Arcade Styles --- */
-        .rhythm-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 15px; align-items: center; }
-        .rhythm-arena {
-            display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap;
-            background: rgba(25, 16, 28, 0.92); border: 3px solid var(--pastel-pink);
-            border-radius: 20px; padding: 15px; color: #ffe5ec;
-        }
-        .rhythm-board {
-            position: relative; width: 260px; height: 420px; background: #140d18;
-            border: 2px solid #ffb3c6; border-radius: 14px; overflow: hidden;
-            box-shadow: inset 0 0 20px rgba(255, 179, 198, 0.25);
-        }
-        .rhythm-board.middlescroll-mode { margin: 0 auto; }
-        .lane-divider { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 179, 198, 0.2); }
-        .receptor-row {
-            position: absolute; left: 0; right: 0; height: 54px; display: flex;
-            justify-content: space-around; align-items: center; padding: 0 6px;
-            background: rgba(255, 179, 198, 0.12); border-top: 2px solid #ffb3c6; border-bottom: 2px solid #ffb3c6;
-        }
-        .rhythm-board.downscroll .receptor-row { bottom: 16px; }
-        .rhythm-board.upscroll .receptor-row { top: 16px; }
-        .receptor {
-            width: 50px; height: 50px; border-radius: 12px; border: 3px solid #ffb3c6;
-            display: flex; align-items: center; justify-content: center; font-weight: 700;
-            font-size: 1.1rem; color: #ffb3c6; transition: transform 0.06s, background 0.06s;
-            user-select: none; cursor: pointer;
-        }
-        .receptor.pressed { transform: scale(0.9); background: #ff8fab; color: white; box-shadow: 0 0 15px #ff8fab; }
-        .note-arrow {
-            position: absolute; width: 48px; height: 48px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-            font-weight: 700; color: white; box-shadow: 0 0 10px rgba(255,255,255,0.4);
-        }
-        .note-0 { background: #ff758f; left: 9px; }
-        .note-1 { background: #72efdd; color: #140d18; left: 73px; }
-        .note-2 { background: #7ae582; color: #140d18; left: 137px; }
-        .note-3 { background: #c77dff; left: 201px; }
-        .rhythm-hud { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 180px; text-align: center; }
-        .rhythm-avatar {
-            width: 110px; height: 110px; border-radius: 18px; border: 3px solid #ffb3c6;
-            object-fit: cover; transition: transform 0.1s;
-        }
-        .rhythm-avatar.bop { transform: scale(1.12) rotate(-3deg); }
-
-        @keyframes floatCat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes bounceIn { 0% { transform: scale(0.8); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
-    </style>
+	</style>
+	
 </head>
 <body>
-
-    <div class="snow-container" id="snow-container"></div>
-    <div class="floating-space" id="space-container"></div>
-
-    <header>
-        <h1>🐾 boykisser pastel dreamland :3</h1>
-        <p class="subtitle">chibi edition with built-in rhythm arcade! :p</p>
-    </header>
-
-    <div class="main-layout">
-        <div class="sidebar">
-            <div class="card">
-                <h2>cozy little tasks</h2>
-                <div class="todo-input-group">
-                    <input type="text" id="todo-input" placeholder="add a silly task... :3" onkeydown="if(event.key === 'Enter') addTodo()">
-                    <button class="action-btn" onclick="addTodo()">add</button>
-                </div>
-                <ul class="todo-list" id="todo-list"></ul>
-            </div>
-
-            <div class="card">
-                <h2>pet the boykisser!</h2>
-                <div class="pet-card">
-                    <img src="boykisser.png" alt="boykisser pet" class="pet-img" onclick="petTheCat()">
-                    <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 10px;">click me for headpats! :3</p>
-                    <p style="margin-top: 4px; color: #8c6d73; font-size: 0.9rem;">headpats given: <span id="pat-count">0</span> 🐾</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="workspace">
-            <div class="nav-tabs">
-                <div class="nav-buttons-group">
-                    <button class="tab-btn active" onclick="switchTab('music', this)">🎵 music jukebox</button>
-                    <button class="tab-btn" onclick="switchTab('video', this)">🎥 videos & yt</button>
-                    <button class="tab-btn" onclick="switchTab('fnf', this)">🎤 rhythm arcade :3</button>
-                </div>
-                <div class="theme-buttons-group">
-                    <button id="theme-pastel" class="theme-btn active" onclick="setTheme('pastel')">🌸 pastel</button>
-                    <button id="theme-dark" class="theme-btn" onclick="setTheme('dark')">🌙 dark</button>
-                    <button id="theme-winter" class="theme-btn" onclick="setTheme('winter')">❄️ winter :3</button>
-                </div>
-            </div>
-
-            <!-- music player card -->
-            <div id="music-card" class="card tab-content active">
-                <h2>custom mp3 music jukebox</h2>
-                <div class="media-uploader">
-                    <label for="mp3-upload">upload your mp3 files (.mp3):</label>
-                    <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
-                </div>
-                <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
-                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px; font-weight: 600;">no song playing yet, uwu~ :3</p>
-                <h3>playlist queue</h3>
-                <div class="playlist" id="audio-playlist"></div>
-            </div>
-
-            <!-- video player card -->
-            <div id="video-card" class="card tab-content">
-                <h2>boykisser youtube browser</h2>
-                
-                <div class="playlist-input">
-                    <input type="text" id="yt-search-query" placeholder="search YouTube OR paste any video link... :3" onkeydown="if(event.key === 'Enter') searchYouTubeVideos()">
-                    <button class="action-btn" onclick="searchYouTubeVideos()">search / add video owo</button>
-                </div>
-
-                <div id="search-results" class="playlist" style="margin-bottom: 15px; display: none;"></div>
-
-                <div class="media-uploader">
-                    <label for="mp4-upload">or upload local .mp4 video files:</label>
-                    <input type="file" id="mp4-upload" accept="video/mp4" multiple>
-                </div>
-                
-                <div class="video-wrapper">
-                    <div class="christmas-lights-string" style="top: -8px; bottom: auto;">
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                    </div>
-                    <div class="christmas-lights-string" style="bottom: -8px; top: auto;">
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
-                    </div>
-
-                    <div class="video-container" id="video-display-container">
-                        <iframe id="yt-player" style="display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        <video id="local-video-player" controls style="display: none;"></video>
-                        <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none; font-weight: 600;">pick a video from the queue below or search one! :p</p>
-                    </div>
-                </div>
-                
-                <!-- Active video title display banner -->
-                <div id="active-video-title-banner" style="margin-bottom: 12px; text-align: center; font-weight: bold; color: #d87093; font-size: 1.05rem; display: none;">
-                    ▶ <span id="current-playing-title">none</span>
-                </div>
-
-                <div id="error-fallback-bar" style="display: none; margin-bottom: 15px; text-align: center;">
-                    <a id="direct-yt-link" href="#" target="_blank" style="font-size: 0.9rem; color: #d87093; text-decoration: none; font-weight: bold;">⚠️ video blocking embeds? click here to open on YouTube directly! ↗</a>
-                </div>
-
-                <h3 style="margin-top: 5px;">video queue</h3>
-                <div class="playlist" id="video-playlist"></div>
-            </div>
-
-            <!-- Built-in 4-Key Rhythm Arcade (Zero 404s!) -->
-            <div id="fnf-card" class="card tab-content">
-                <h2>boykisser 4-key rhythm arcade :3</h2>
-                <p style="margin-bottom: 12px; font-size: 0.95rem; color: #8c6d73; font-weight: 600;">use <strong>D, F, J, K</strong> (or tap the lanes!) — plays along with your jukebox mp3 or built-in synth beat, owo!</p>
-
-                <div class="rhythm-controls">
-                    <button class="action-btn" id="rhythm-start-btn" onclick="toggleRhythmGame()">▶ start game :3</button>
-                    <select id="rhythm-diff" style="width: auto; padding: 8px 14px;">
-                        <option value="easy">🌸 chill (easy)</option>
-                        <option value="normal" selected>✨ bop (normal)</option>
-                        <option value="hard">🔥 crazy (hard)</option>
-                    </select>
-                    <button class="action-btn" onclick="toggleScrollDir()">↕ scroll: <span id="scroll-label">downscroll</span></button>
-                    <button class="action-btn" onclick="toggleMiddleScroll()">🎯 middlescroll: <span id="middle-label">off</span></button>
-                </div>
-
-                <div class="rhythm-arena" id="rhythm-arena">
-                    <div class="rhythm-board downscroll" id="rhythm-board">
-                        <div class="lane-divider" style="left: 65px;"></div>
-                        <div class="lane-divider" style="left: 130px;"></div>
-                        <div class="lane-divider" style="left: 195px;"></div>
-                        <div id="notes-layer"></div>
-                        <div class="receptor-row">
-                            <div class="receptor" id="rec-0" onmousedown="hitLane(0)" ontouchstart="hitLane(0)">D</div>
-                            <div class="receptor" id="rec-1" onmousedown="hitLane(1)" ontouchstart="hitLane(1)">F</div>
-                            <div class="receptor" id="rec-2" onmousedown="hitLane(2)" ontouchstart="hitLane(2)">J</div>
-                            <div class="receptor" id="rec-3" onmousedown="hitLane(3)" ontouchstart="hitLane(3)">K</div>
-                        </div>
-                    </div>
-
-                    <div class="rhythm-hud" id="rhythm-hud">
-                        <img src="boykisser.png" alt="boykisser" class="rhythm-avatar" id="rhythm-avatar">
-                        <div id="rhythm-judge" style="font-size: 1.4rem; font-weight: 700; color: #ffb3c6;">ready? :3</div>
-                        <div>score: <strong id="rhythm-score">0</strong></div>
-                        <div>combo: <strong id="rhythm-combo">0</strong> 🔥</div>
-                        <div>max combo: <strong id="rhythm-max">0</strong></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        let audioCtx = null;
-        function playPopSfx() {
-            try {
-                const isWinter = document.body.classList.contains('winter-mode');
-                if (isWinter) {
-                    const winterSfx = new Audio('audiomass-output.mp3');
-                    winterSfx.volume = 0.6;
-                    winterSfx.play().catch(() => {});
-                    return;
-                }
-
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(350, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(750, audioCtx.currentTime + 0.08);
-                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(); osc.stop(audioCtx.currentTime + 0.08);
-            } catch(e) {}
-        }
-
-        window.addEventListener('click', function(e) {
-            if (!e.target.classList.contains('pet-img')) playPopSfx();
-            const sparkle = document.createElement('div');
-            sparkle.className = 'click-sparkle';
-            const isWinter = document.body.classList.contains('winter-mode');
-            const icons = isWinter ? ['❄️', '🎄', '✨', '☃️', ':3'] : ['💖', '✨', '🐾', '🩷', ':3'];
-            sparkle.innerText = icons[Math.floor(Math.random() * icons.length)];
-            sparkle.style.left = e.clientX + 'px';
-            sparkle.style.top = e.clientY + 'px';
-            document.body.appendChild(sparkle);
-            setTimeout(() => sparkle.remove(), 600);
-        });
-
-        function createSnowflakes() {
-            const container = document.getElementById('snow-container');
-            if (!container) return;
-            container.innerHTML = '';
-            const flakes = ['❄', '❅', '❆', '•'];
-            for (let i = 0; i < 45; i++) {
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
-                flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
-                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
-                flake.style.animationDelay = (Math.random() * 5) + 's';
-                container.appendChild(flake);
-            }
-        }
-        createSnowflakes();
-
-        function setTheme(themeName) {
-            document.body.classList.remove('dark-mode', 'winter-mode');
-            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
-            if (themeName === 'dark') { document.body.classList.add('dark-mode'); document.getElementById('theme-dark').classList.add('active'); }
-            else if (themeName === 'winter') { document.body.classList.add('winter-mode'); document.getElementById('theme-winter').classList.add('active'); }
-            else { document.getElementById('theme-pastel').classList.add('active'); }
-            localStorage.setItem('boykisser_theme', themeName);
-        }
-        setTheme(localStorage.getItem('boykisser_theme') || 'pastel');
-
-        const spacePhrases = [
-            "you like kissing boys, don't you? :3", "mrehehehe~ :P", "uwu", "so cozy! ✨",
-            "headpats pls :3", "boykisser energy 💖", "purrrrr~", "silly little creature >w<",
-            "maximum comfy vibes", "oopsie :p", "kissing boys all day :3", "so true bestie OwO"
-        ];
-        function createFloatingText() {
-            const container = document.getElementById('space-container');
-            if (!container) return;
-            const el = document.createElement('div');
-            el.className = 'space-text';
-            el.innerText = spacePhrases[Math.floor(Math.random() * spacePhrases.length)];
-            const startX = Math.random() * 90 + 'vw';
-            el.style.setProperty('--start-x', startX);
-            el.style.setProperty('--end-x', (parseFloat(startX) + (Math.random() * 30 - 15)) + 'vw');
-            const duration = Math.random() * 6 + 12;
-            el.style.animationDuration = duration + 's';
-            container.appendChild(el);
-            setTimeout(() => el.remove(), duration * 1000);
-        }
-        setInterval(createFloatingText, 1800);
-        for(let i = 0; i < 7; i++) setTimeout(createFloatingText, i * 400);
-
-        function switchTab(tabName, btnElement) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            const targetCard = document.getElementById(tabName + '-card');
-            if (targetCard) targetCard.classList.add('active');
-            if (btnElement) btnElement.classList.add('active');
-        }
-
-        // --- Pet Counter ---
-        let patCount = parseInt(localStorage.getItem('boykisser_pat_count')) || 0;
-        document.getElementById('pat-count').innerText = patCount;
-        const meowSounds = ['boykisser.mp3', 'cat.mp3', 'meow2.mp3'];
-        const petMessages = [
-            "mrehehehe~ thank u for the headpats! :3", "you like patting cats, don't you? owo",
-            "*purrrrrr* >w<", "so cozy! 💖", "headpat received! uwu ✨"
-        ];
-        function petTheCat() {
-            patCount++;
-            document.getElementById('pat-count').innerText = patCount;
-            localStorage.setItem('boykisser_pat_count', patCount);
-            document.getElementById('pet-message').innerText = petMessages[Math.floor(Math.random() * petMessages.length)];
-            new Audio(meowSounds[Math.floor(Math.random() * meowSounds.length)]).play().catch(() => {});
-        }
-
-        // --- To-Do List ---
-        let todoList = JSON.parse(localStorage.getItem('boykisser_todos')) || [];
-        function saveTodos() { localStorage.setItem('boykisser_todos', JSON.stringify(todoList)); }
-        function renderTodos() {
-            const list = document.getElementById('todo-list');
-            list.innerHTML = '';
-            todoList.forEach((item, index) => {
-                const li = document.createElement('li');
-                if (item.completed) li.className = 'completed';
-                li.innerHTML = `<span onclick="toggleTodo(${index})" style="cursor: pointer; flex-grow: 1;">${item.text}</span><button class="delete-btn" onclick="deleteTodo(${index})">x</button>`;
-                list.appendChild(li);
-            });
-        }
-        function addTodo() {
-            const input = document.getElementById('todo-input');
-            if (!input.value.trim()) return;
-            todoList.push({ text: input.value.trim(), completed: false });
-            saveTodos(); renderTodos(); input.value = '';
-        }
-        function toggleTodo(index) { todoList[index].completed = !todoList[index].completed; saveTodos(); renderTodos(); }
-        function deleteTodo(index) { todoList.splice(index, 1); saveTodos(); renderTodos(); }
-        renderTodos();
-
-        // --- MP3 Music Jukebox ---
-        let audioQueue = [];
-        let currentAudioIndex = -1;
-        const audioPlayer = document.getElementById('audio-player');
-
-        document.getElementById('mp3-upload').addEventListener('change', function(e) {
-            for (let file of e.target.files) {
-                audioQueue.push({ url: URL.createObjectURL(file), title: file.name });
-            }
-            renderAudioPlaylist();
-            if (currentAudioIndex === -1 && audioQueue.length > 0) playAudioItem(0);
-        });
-
-        function playAudioItem(index) {
-            currentAudioIndex = index;
-            const item = audioQueue[index];
-            audioPlayer.src = item.url;
-            audioPlayer.play();
-            document.getElementById('now-playing-audio').innerText = `now playing: ${item.title} 🎵`;
-            renderAudioPlaylist();
-        }
-
-        audioPlayer.addEventListener('ended', () => {
-            if (currentAudioIndex + 1 < audioQueue.length) playAudioItem(currentAudioIndex + 1);
-        });
-
-        function renderAudioPlaylist() {
-            const container = document.getElementById('audio-playlist');
-            container.innerHTML = '';
-            audioQueue.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'playlist-item' + (index === currentAudioIndex ? ' playing' : '');
-                div.innerHTML = `<span onclick="playAudioItem(${index})" style="flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">🎵 ${item.title}</span><button class="delete-btn" onclick="audioQueue.splice(${index}, 1); renderAudioPlaylist();">x</button>`;
-                container.appendChild(div);
-            });
-        }
-
-        // --- YouTube Search & Queue ---
-        function extractYouTubeID(url) {
-            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-
-        let videoQueue = JSON.parse(localStorage.getItem('boykisser_video_queue')) || [
-            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser chippi chappa (full) 🐾 :3' },
-            { type: 'youtube', id: 'jLMKL3RBSt8', title: 'boykisser dancey dance :3' }
-        ];
-        function saveVideoQueue() { localStorage.setItem('boykisser_video_queue', JSON.stringify(videoQueue)); }
-
-        async function searchYouTubeVideos() {
-            const queryInput = document.getElementById('yt-search-query');
-            const query = queryInput.value.trim();
-            if (!query) return;
-
-            const resultsContainer = document.getElementById('search-results');
-            resultsContainer.style.display = 'flex';
-
-            const directId = extractYouTubeID(query) || (query.length === 11 && !query.includes(' ') ? query : null);
-            if (directId) {
-                videoQueue.push({ type: 'youtube', id: directId, title: 'YouTube Video (' + directId + ')' });
-                saveVideoQueue(); renderVideoPlaylist(); playVideoItem(videoQueue.length - 1);
-                resultsContainer.style.display = 'none'; queryInput.value = '';
-                return;
-            }
-
-            resultsContainer.innerHTML = '<div class="playlist-item" style="justify-content: center; font-style: italic;">proxying search through secure tunnel... :3</div>';
-
-            try {
-                const targetUrl = `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos`;
-                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
-                if (!response.ok) throw new Error('Proxy error');
-                const proxyData = await response.json();
-                const data = JSON.parse(proxyData.contents);
-
-                resultsContainer.innerHTML = '';
-                if (!data.items || data.items.length === 0) {
-                    resultsContainer.innerHTML = `<div class="playlist-item" style="justify-content: center;">no results found, uwu~ :p</div>`;
-                    return;
-                }
-
-                data.items.slice(0, 5).forEach(video => {
-                    const videoId = video.url ? video.url.split('v=')[1] : '';
-                    if (!videoId) return;
-                    const safeTitle = video.title.replace(/"/g, '&quot;').replace(/'/g, '');
-                    const div = document.createElement('div');
-                    div.className = 'playlist-item';
-                    div.innerHTML = `<span style="flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">📺 ${video.title}</span><button class="action-btn" style="padding: 4px 12px; font-size: 0.85rem; flex-shrink: 0;" onclick="addSearchedVideo('${videoId}', '${safeTitle}')">pick! :3</button>`;
-                    resultsContainer.appendChild(div);
-                });
-            } catch (e) {
-                resultsContainer.innerHTML = `<div class="playlist-item" style="justify-content: center;">proxy lookup failed :c try pasting a direct link!</div>`;
-            }
-        }
-
-        function addSearchedVideo(videoId, title) {
-            videoQueue.push({ type: 'youtube', id: videoId, title: title });
-            saveVideoQueue(); renderVideoPlaylist(); playVideoItem(videoQueue.length - 1);
-            document.getElementById('search-results').style.display = 'none';
-            document.getElementById('yt-search-query').value = '';
-        }
-
-        function playVideoItem(index) {
-            const item = videoQueue[index];
-            const ytPlayer = document.getElementById('yt-player');
-            const localPlayer = document.getElementById('local-video-player');
-            const fallbackBar = document.getElementById('error-fallback-bar');
-            const titleBanner = document.getElementById('active-video-title-banner');
-
-            document.getElementById('video-placeholder-text').style.display = 'none';
-            titleBanner.style.display = 'block';
-            document.getElementById('current-playing-title').innerText = item.title;
-
-            if (item.type === 'youtube') {
-                localPlayer.pause(); localPlayer.style.display = 'none';
-                ytPlayer.style.display = 'block';
-                ytPlayer.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&origin=${window.location.origin}`;
-                fallbackBar.style.display = 'block';
-                document.getElementById('direct-yt-link').href = `https://www.youtube.com/watch?v=${item.id}`;
-            } else {
-                ytPlayer.src = ''; ytPlayer.style.display = 'none'; fallbackBar.style.display = 'none';
-                localPlayer.style.display = 'block'; localPlayer.src = item.url; localPlayer.play();
-            }
-
-            document.querySelectorAll('#video-playlist .playlist-item').forEach((el, i) => {
-                el.classList.toggle('playing', i === index);
-            });
-        }
-
-        function renderVideoPlaylist() {
-            const container = document.getElementById('video-playlist');
-            container.innerHTML = '';
-            videoQueue.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'playlist-item';
-                div.innerHTML = `<span onclick="playVideoItem(${index})" style="flex-grow: 1; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px;">✨ ${item.title}</span><button class="delete-btn" onclick="videoQueue.splice(${index}, 1); saveVideoQueue(); renderVideoPlaylist();">x</button>`;
-                container.appendChild(div);
-            });
-        }
-        renderVideoPlaylist();
-
-        document.getElementById('mp4-upload').addEventListener('change', function(e) {
-            for (let file of e.target.files) {
-                videoQueue.push({ type: 'local', url: URL.createObjectURL(file), title: file.name });
-            }
-            saveVideoQueue(); renderVideoPlaylist();
-        });
-
-        // --- Built-in 4-Key Rhythm Game Engine ---
-        let rhythmRunning = false;
-        let rhythmNotes = [];
-        let rhythmScore = 0, rhythmCombo = 0, rhythmMax = 0;
-        let isDownscroll = true;
-        let isMiddlescroll = false;
-        let lastSpawnTime = 0, lastFrameTime = 0, beatStep = 0;
-        const laneArrows = ['←', '↓', '↑', '→'];
-        const laneFreqs = [261.63, 329.63, 392.00, 523.25];
-
-        function toggleScrollDir() {
-            isDownscroll = !isDownscroll;
-            const board = document.getElementById('rhythm-board');
-            board.classList.toggle('downscroll', isDownscroll);
-            board.classList.toggle('upscroll', !isDownscroll);
-            document.getElementById('scroll-label').innerText = isDownscroll ? 'downscroll' : 'upscroll';
-        }
-
-        function toggleMiddleScroll() {
-            isMiddlescroll = !isMiddlescroll;
-            document.getElementById('rhythm-hud').style.display = isMiddlescroll ? 'none' : 'flex';
-            document.getElementById('middle-label').innerText = isMiddlescroll ? 'on' : 'off';
-        }
-
-        function playSynthBeep(lane) {
-            if (!audioPlayer.paused && audioPlayer.src) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(laneFreqs[lane], audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(); osc.stop(audioCtx.currentTime + 0.14);
-            } catch(e) {}
-        }
-
-        function toggleRhythmGame() {
-            rhythmRunning = !rhythmRunning;
-            const btn = document.getElementById('rhythm-start-btn');
-            if (rhythmRunning) {
-                rhythmNotes = [];
-                document.getElementById('notes-layer').innerHTML = '';
-                rhythmScore = 0; rhythmCombo = 0;
-                updateRhythmHud('jamming! :3', '#ffb3c6');
-                btn.innerText = '⏹ stop game';
-                if (audioPlayer.src && audioPlayer.paused) audioPlayer.play().catch(() => {});
-                lastFrameTime = performance.now();
-                lastSpawnTime = lastFrameTime;
-                requestAnimationFrame(rhythmLoop);
-            } else {
-                btn.innerText = '▶ start game :3';
-                updateRhythmHud('paused~ owo', '#e0bbe4');
-            }
-        }
-
-        function updateRhythmHud(text, color) {
-            const j = document.getElementById('rhythm-judge');
-            j.innerText = text;
-            j.style.color = color;
-            document.getElementById('rhythm-score').innerText = rhythmScore;
-            document.getElementById('rhythm-combo').innerText = rhythmCombo;
-            if (rhythmCombo > rhythmMax) rhythmMax = rhythmCombo;
-            document.getElementById('rhythm-max').innerText = rhythmMax;
-        }
-
-        function rhythmLoop(now) {
-            if (!rhythmRunning) return;
-            const dt = (now - lastFrameTime) / 1000;
-            lastFrameTime = now;
-
-            const diff = document.getElementById('rhythm-diff').value;
-            const speed = diff === 'easy' ? 230 : diff === 'hard' ? 430 : 320;
-            const spawnMs = diff === 'easy' ? 620 : diff === 'hard' ? 290 : 440;
-
-            if (now - lastSpawnTime >= spawnMs) {
-                lastSpawnTime = now;
-                const lane = Math.floor(Math.random() * 4);
-                const el = document.createElement('div');
-                el.className = `note-arrow note-${lane}`;
-                el.innerText = laneArrows[lane];
-                document.getElementById('notes-layer').appendChild(el);
-                rhythmNotes.push({ lane, y: isDownscroll ? -50 : 420, el });
-
-                if (diff === 'hard' && Math.random() < 0.25) {
-                    const lane2 = (lane + 2) % 4;
-                    const el2 = document.createElement('div');
-                    el2.className = `note-arrow note-${lane2}`;
-                    el2.innerText = laneArrows[lane2];
-                    document.getElementById('notes-layer').appendChild(el2);
-                    rhythmNotes.push({ lane: lane2, y: isDownscroll ? -50 : 420, el: el2 });
-                }
-
-                beatStep++;
-                if (beatStep % 2 === 0) {
-                    const av = document.getElementById('rhythm-avatar');
-                    av.classList.add('bop');
-                    setTimeout(() => av.classList.remove('bop'), 110);
-                }
-            }
-
-            const targetY = isDownscroll ? 350 : 18;
-            for (let i = rhythmNotes.length - 1; i >= 0; i--) {
-                const n = rhythmNotes[i];
-                n.y += (isDownscroll ? 1 : -1) * speed * dt;
-                n.el.style.top = n.y + 'px';
-
-                const missed = isDownscroll ? (n.y > targetY + 55) : (n.y < targetY - 55);
-                if (missed) {
-                    n.el.remove();
-                    rhythmNotes.splice(i, 1);
-                    rhythmCombo = 0;
-                    updateRhythmHud('miss! >_<', '#ff6b6b');
-                }
-            }
-
-            requestAnimationFrame(rhythmLoop);
-        }
-
-        function hitLane(lane) {
-            const rec = document.getElementById(`rec-${lane}`);
-            rec.classList.add('pressed');
-            setTimeout(() => rec.classList.remove('pressed'), 90);
-            playSynthBeep(lane);
-
-            if (!rhythmRunning) return;
-            const targetY = isDownscroll ? 350 : 18;
-            let bestIdx = -1, bestDist = 999;
-
-            for (let i = 0; i < rhythmNotes.length; i++) {
-                if (rhythmNotes[i].lane !== lane) continue;
-                const dist = Math.abs(rhythmNotes[i].y - targetY);
-                if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-            }
-
-            if (bestIdx !== -1 && bestDist <= 55) {
-                rhythmNotes[bestIdx].el.remove();
-                rhythmNotes.splice(bestIdx, 1);
-                rhythmCombo++;
-                if (bestDist <= 22) {
-                    rhythmScore += 350;
-                    updateRhythmHud('sick!! ✨ :3', '#7ae582');
-                } else {
-                    rhythmScore += 200;
-                    updateRhythmHud('good! owo', '#72efdd');
-                }
-            }
-        }
-
-        window.addEventListener('keydown', function(e) {
-            if (document.activeElement.tagName === 'INPUT') return;
-            const keyMap = { 'd': 0, 'arrowleft': 0, 'f': 1, 'arrowdown': 1, 'j': 2, 'arrowup': 2, 'k': 3, 'arrowright': 3 };
-            const lane = keyMap[e.key.toLowerCase()];
-            if (lane !== undefined && document.getElementById('fnf-card').classList.contains('active')) {
-                e.preventDefault();
-                hitLane(lane);
-            }
-        });
-    </script>
+	
+	<noscript>This webpage makes extensive use of JavaScript. Please enable JavaScript in your web browser to view this page.</noscript>
+	
+	<div id="openfl-content"></div>
+	
+	<script type="text/javascript">
+		lime.embed ("Funkin", "openfl-content", 1280, 720, { parameters: {} });
+	</script>
+	
 </body>
 </html>
