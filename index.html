@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>boykisser pastel dreamland :3</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Imported Chibi & Rounded Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --pastel-pink: #ffb3c6;
@@ -18,7 +19,8 @@
             --shadow: 0 8px 32px rgba(255, 179, 198, 0.3);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+        /* --- Global Chibi Font Override --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', cursive, sans-serif; letter-spacing: 0.5px; }
 
         body {
             background: linear-gradient(135deg, #ffe5ec 0%, #ffcbf2 50%, #e8dff5 100%);
@@ -80,7 +82,7 @@
         body.dark-mode p.subtitle, body.dark-mode label, body.dark-mode .pet-card p,
         body.winter-mode p.subtitle, body.winter-mode label, body.winter-mode .pet-card p { color: #e0bbe4 !important; }
 
-        body.dark-mode input[type="text"], body.winter-mode input[type="text"] { background: #2a1b26 !important; color: #ffb6c1 !important; border: 2px solid #5a3d52 !important; }
+        body.dark-mode input[type="text"], body.winter-mode input[type="text"], body.dark-mode select, body.winter-mode select { background: #2a1b26 !important; color: #ffb6c1 !important; border: 2px solid #5a3d52 !important; }
         body.dark-mode .playlist-item, body.dark-mode ul.todo-list li,
         body.winter-mode .playlist-item, body.winter-mode ul.todo-list li { background: rgba(42, 27, 38, 0.9) !important; border: 1px solid #5a3d52 !important; color: #ffb6c1 !important; }
         body.dark-mode .playlist-item:hover, body.winter-mode .playlist-item:hover { background: #4a3045 !important; }
@@ -88,8 +90,8 @@
         body.dark-mode ul.todo-list li.completed span, body.winter-mode ul.todo-list li.completed span { color: #8c6d73 !important; }
 
         header { text-align: center; margin-bottom: 20px; animation: bounceIn 1s ease; }
-        h1 { font-size: 2.5rem; color: #d87093; text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.6); display: flex; align-items: center; justify-content: center; gap: 10px; }
-        p.subtitle { font-size: 1.1rem; color: #8c6d73; margin-top: 5px; }
+        h1 { font-size: 2.4rem; color: #d87093; text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.6); display: flex; align-items: center; justify-content: center; gap: 10px; }
+        p.subtitle { font-size: 1.1rem; color: #8c6d73; margin-top: 5px; font-weight: 600; }
 
         .main-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; width: 100%; max-width: 1200px; }
         @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
@@ -121,12 +123,15 @@
         }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        h2 { color: #c75b7a; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; font-size: 1.3rem; }
+        
+        /* Chibi Headings with Paw Accents */
+        h2 { color: #c75b7a; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 700; }
+        h2::before { content: '🐾'; font-size: 1.1rem; }
 
         .media-uploader, .playlist-input { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-        input[type="text"], input[type="file"] {
+        input[type="text"], input[type="file"], select {
             padding: 12px 18px; border-radius: 15px; border: 2px solid var(--pastel-pink);
-            outline: none; background: white; color: var(--text-color); font-size: 1rem; width: 100%;
+            outline: none; background: white; color: var(--text-color); font-size: 1rem; width: 100%; font-weight: 600;
         }
 
         button.action-btn {
@@ -139,7 +144,7 @@
         .playlist-item {
             background: rgba(255, 255, 255, 0.9); padding: 10px 15px; border-radius: 12px;
             display: flex; justify-content: space-between; align-items: center;
-            border: 1px solid var(--pastel-pink-light); cursor: pointer; transition: background 0.2s;
+            border: 1px solid var(--pastel-pink-light); cursor: pointer; transition: background 0.2s; font-weight: 600;
         }
         .playlist-item:hover { background: var(--pastel-pink-light); }
         .playlist-item.playing { border: 2px solid var(--pastel-pink-dark); background: #ffe6ed; font-weight: bold; }
@@ -182,10 +187,54 @@
         ul.todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
         ul.todo-list li {
             background: white; padding: 10px 14px; border-radius: 12px; display: flex;
-            justify-content: space-between; align-items: center; border: 1px solid var(--pastel-pink-light); font-size: 0.95rem;
+            justify-content: space-between; align-items: center; border: 1px solid var(--pastel-pink-light); font-size: 0.95rem; font-weight: 600;
         }
         ul.todo-list li.completed span { text-decoration: line-through; color: #bfa5ac; }
         .pet-card { text-align: center; padding: 5px; }
+
+        /* --- Built-in 4-Key Rhythm Arcade Styles --- */
+        .rhythm-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 15px; align-items: center; }
+        .rhythm-arena {
+            display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap;
+            background: rgba(25, 16, 28, 0.92); border: 3px solid var(--pastel-pink);
+            border-radius: 20px; padding: 15px; color: #ffe5ec;
+        }
+        .rhythm-board {
+            position: relative; width: 260px; height: 420px; background: #140d18;
+            border: 2px solid #ffb3c6; border-radius: 14px; overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(255, 179, 198, 0.25);
+        }
+        .rhythm-board.middlescroll-mode { margin: 0 auto; }
+        .lane-divider { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 179, 198, 0.2); }
+        .receptor-row {
+            position: absolute; left: 0; right: 0; height: 54px; display: flex;
+            justify-content: space-around; align-items: center; padding: 0 6px;
+            background: rgba(255, 179, 198, 0.12); border-top: 2px solid #ffb3c6; border-bottom: 2px solid #ffb3c6;
+        }
+        .rhythm-board.downscroll .receptor-row { bottom: 16px; }
+        .rhythm-board.upscroll .receptor-row { top: 16px; }
+        .receptor {
+            width: 50px; height: 50px; border-radius: 12px; border: 3px solid #ffb3c6;
+            display: flex; align-items: center; justify-content: center; font-weight: 700;
+            font-size: 1.1rem; color: #ffb3c6; transition: transform 0.06s, background 0.06s;
+            user-select: none; cursor: pointer;
+        }
+        .receptor.pressed { transform: scale(0.9); background: #ff8fab; color: white; box-shadow: 0 0 15px #ff8fab; }
+        .note-arrow {
+            position: absolute; width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+            font-weight: 700; color: white; box-shadow: 0 0 10px rgba(255,255,255,0.4);
+        }
+        .note-0 { background: #ff758f; left: 9px; }
+        .note-1 { background: #72efdd; color: #140d18; left: 73px; }
+        .note-2 { background: #7ae582; color: #140d18; left: 137px; }
+        .note-3 { background: #c77dff; left: 201px; }
+        .rhythm-hud { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 180px; text-align: center; }
+        .rhythm-avatar {
+            width: 110px; height: 110px; border-radius: 18px; border: 3px solid #ffb3c6;
+            object-fit: cover; transition: transform 0.1s;
+        }
+        .rhythm-avatar.bop { transform: scale(1.12) rotate(-3deg); }
 
         @keyframes floatCat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -199,13 +248,13 @@
 
     <header>
         <h1>🐾 boykisser pastel dreamland :3</h1>
-        <p class="subtitle">now with rhythm arcade! :p</p>
+        <p class="subtitle">chibi edition with built-in rhythm arcade! :p</p>
     </header>
 
     <div class="main-layout">
         <div class="sidebar">
             <div class="card">
-                <h2>✨ cozy little tasks</h2>
+                <h2>cozy little tasks</h2>
                 <div class="todo-input-group">
                     <input type="text" id="todo-input" placeholder="add a silly task... :3" onkeydown="if(event.key === 'Enter') addTodo()">
                     <button class="action-btn" onclick="addTodo()">add</button>
@@ -214,7 +263,7 @@
             </div>
 
             <div class="card">
-                <h2>🐱 pet the boykisser!</h2>
+                <h2>pet the boykisser!</h2>
                 <div class="pet-card">
                     <img src="boykisser.png" alt="boykisser pet" class="pet-img" onclick="petTheCat()">
                     <p id="pet-message" style="font-size: 1rem; font-weight: bold; color: #d87093; margin-top: 10px;">click me for headpats! :3</p>
@@ -228,7 +277,7 @@
                 <div class="nav-buttons-group">
                     <button class="tab-btn active" onclick="switchTab('music', this)">🎵 music jukebox</button>
                     <button class="tab-btn" onclick="switchTab('video', this)">🎥 videos & yt</button>
-                    <button class="tab-btn" onclick="switchTab('fnf', this)">🎤 play original fnf :3</button>
+                    <button class="tab-btn" onclick="switchTab('fnf', this)">🎤 rhythm arcade :3</button>
                 </div>
                 <div class="theme-buttons-group">
                     <button id="theme-pastel" class="theme-btn active" onclick="setTheme('pastel')">🌸 pastel</button>
@@ -239,20 +288,20 @@
 
             <!-- music player card -->
             <div id="music-card" class="card tab-content active">
-                <h2>🎧 custom mp3 music jukebox</h2>
+                <h2>custom mp3 music jukebox</h2>
                 <div class="media-uploader">
                     <label for="mp3-upload">upload your mp3 files (.mp3):</label>
                     <input type="file" id="mp3-upload" accept="audio/mp3, audio/*" multiple>
                 </div>
                 <audio id="audio-player" controls style="width: 100%; border-radius: 12px; margin-bottom: 15px;"></audio>
-                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px;">no song playing yet, uwu~ :3</p>
+                <p id="now-playing-audio" style="font-style: italic; margin-bottom: 10px; font-weight: 600;">no song playing yet, uwu~ :3</p>
                 <h3>playlist queue</h3>
                 <div class="playlist" id="audio-playlist"></div>
             </div>
 
             <!-- video player card -->
             <div id="video-card" class="card tab-content">
-                <h2>🎥 boykisser youtube browser</h2>
+                <h2>boykisser youtube browser</h2>
                 
                 <div class="playlist-input">
                     <input type="text" id="yt-search-query" placeholder="search YouTube OR paste any video link... :3" onkeydown="if(event.key === 'Enter') searchYouTubeVideos()">
@@ -283,10 +332,15 @@
                     <div class="video-container" id="video-display-container">
                         <iframe id="yt-player" style="display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         <video id="local-video-player" controls style="display: none;"></video>
-                        <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none;">pick a video from the queue below or search one! :p</p>
+                        <p id="video-placeholder-text" style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; position: absolute; width: 100%; z-index: 2; pointer-events: none; font-weight: 600;">pick a video from the queue below or search one! :p</p>
                     </div>
                 </div>
                 
+                <!-- Active video title display banner -->
+                <div id="active-video-title-banner" style="margin-bottom: 12px; text-align: center; font-weight: bold; color: #d87093; font-size: 1.05rem; display: none;">
+                    ▶ <span id="current-playing-title">none</span>
+                </div>
+
                 <div id="error-fallback-bar" style="display: none; margin-bottom: 15px; text-align: center;">
                     <a id="direct-yt-link" href="#" target="_blank" style="font-size: 0.9rem; color: #d87093; text-decoration: none; font-weight: bold;">⚠️ video blocking embeds? click here to open on YouTube directly! ↗</a>
                 </div>
@@ -294,26 +348,44 @@
                 <h3 style="margin-top: 5px;">video queue</h3>
                 <div class="playlist" id="video-playlist"></div>
             </div>
-            <!-- FNF Original Port Card (Chromebook Friendly) -->
+
+            <!-- Built-in 4-Key Rhythm Arcade (Zero 404s!) -->
             <div id="fnf-card" class="card tab-content">
-                <h2>🎤 friday night funkin' html port :3</h2>
-                <p style="margin-bottom: 15px; font-size: 0.95rem; color: #8c6d73;">the full web port running right inside your dashboard, owo!</p>
-                
-                <div style="text-align: center; margin-bottom: 15px;">
-                    <button class="action-btn" onclick="const box = document.getElementById('fnf-iframe-box'); box.style.display = box.style.display === 'none' ? 'block' : 'none';">
-                      🎮 toggle full game window :3
-                    </button>
+                <h2>boykisser 4-key rhythm arcade :3</h2>
+                <p style="margin-bottom: 12px; font-size: 0.95rem; color: #8c6d73; font-weight: 600;">use <strong>D, F, J, K</strong> (or tap the lanes!) — plays along with your jukebox mp3 or built-in synth beat, owo!</p>
+
+                <div class="rhythm-controls">
+                    <button class="action-btn" id="rhythm-start-btn" onclick="toggleRhythmGame()">▶ start game :3</button>
+                    <select id="rhythm-diff" style="width: auto; padding: 8px 14px;">
+                        <option value="easy">🌸 chill (easy)</option>
+                        <option value="normal" selected>✨ bop (normal)</option>
+                        <option value="hard">🔥 crazy (hard)</option>
+                    </select>
+                    <button class="action-btn" onclick="toggleScrollDir()">↕ scroll: <span id="scroll-label">downscroll</span></button>
+                    <button class="action-btn" onclick="toggleMiddleScroll()">🎯 middlescroll: <span id="middle-label">off</span></button>
                 </div>
 
-                <div id="fnf-iframe-box" style="display: none; width: 100%;">
-                  <iframe 
-                    src="https://ubg98.github.io/friday-night-funkin/" 
-                    width="100%" 
-                    height="600" 
-                    style="border: 3px solid #ffb3c6; border-radius: 16px; background: #000; box-shadow: 0 8px 32px rgba(255, 179, 198, 0.4);" 
-                    allow="autoplay; fullscreen; microphone; midi"
-                    allowfullscreen>
-                  </iframe>
+                <div class="rhythm-arena" id="rhythm-arena">
+                    <div class="rhythm-board downscroll" id="rhythm-board">
+                        <div class="lane-divider" style="left: 65px;"></div>
+                        <div class="lane-divider" style="left: 130px;"></div>
+                        <div class="lane-divider" style="left: 195px;"></div>
+                        <div id="notes-layer"></div>
+                        <div class="receptor-row">
+                            <div class="receptor" id="rec-0" onmousedown="hitLane(0)" ontouchstart="hitLane(0)">D</div>
+                            <div class="receptor" id="rec-1" onmousedown="hitLane(1)" ontouchstart="hitLane(1)">F</div>
+                            <div class="receptor" id="rec-2" onmousedown="hitLane(2)" ontouchstart="hitLane(2)">J</div>
+                            <div class="receptor" id="rec-3" onmousedown="hitLane(3)" ontouchstart="hitLane(3)">K</div>
+                        </div>
+                    </div>
+
+                    <div class="rhythm-hud" id="rhythm-hud">
+                        <img src="boykisser.png" alt="boykisser" class="rhythm-avatar" id="rhythm-avatar">
+                        <div id="rhythm-judge" style="font-size: 1.4rem; font-weight: 700; color: #ffb3c6;">ready? :3</div>
+                        <div>score: <strong id="rhythm-score">0</strong></div>
+                        <div>combo: <strong id="rhythm-combo">0</strong> 🔥</div>
+                        <div>max combo: <strong id="rhythm-max">0</strong></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -499,7 +571,8 @@
         }
 
         let videoQueue = JSON.parse(localStorage.getItem('boykisser_video_queue')) || [
-            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser dancing for 1 hour and 50 seconds 🐾✨' }
+            { type: 'youtube', id: 'EIgToU0m4Pc', title: 'boykisser chippi chappa (full) 🐾 :3' },
+            { type: 'youtube', id: 'jLMKL3RBSt8', title: 'boykisser dancey dance :3' }
         ];
         function saveVideoQueue() { localStorage.setItem('boykisser_video_queue', JSON.stringify(videoQueue)); }
 
@@ -560,8 +633,11 @@
             const ytPlayer = document.getElementById('yt-player');
             const localPlayer = document.getElementById('local-video-player');
             const fallbackBar = document.getElementById('error-fallback-bar');
+            const titleBanner = document.getElementById('active-video-title-banner');
 
             document.getElementById('video-placeholder-text').style.display = 'none';
+            titleBanner.style.display = 'block';
+            document.getElementById('current-playing-title').innerText = item.title;
 
             if (item.type === 'youtube') {
                 localPlayer.pause(); localPlayer.style.display = 'none';
@@ -596,6 +672,168 @@
                 videoQueue.push({ type: 'local', url: URL.createObjectURL(file), title: file.name });
             }
             saveVideoQueue(); renderVideoPlaylist();
+        });
+
+        // --- Built-in 4-Key Rhythm Game Engine ---
+        let rhythmRunning = false;
+        let rhythmNotes = [];
+        let rhythmScore = 0, rhythmCombo = 0, rhythmMax = 0;
+        let isDownscroll = true;
+        let isMiddlescroll = false;
+        let lastSpawnTime = 0, lastFrameTime = 0, beatStep = 0;
+        const laneArrows = ['←', '↓', '↑', '→'];
+        const laneFreqs = [261.63, 329.63, 392.00, 523.25];
+
+        function toggleScrollDir() {
+            isDownscroll = !isDownscroll;
+            const board = document.getElementById('rhythm-board');
+            board.classList.toggle('downscroll', isDownscroll);
+            board.classList.toggle('upscroll', !isDownscroll);
+            document.getElementById('scroll-label').innerText = isDownscroll ? 'downscroll' : 'upscroll';
+        }
+
+        function toggleMiddleScroll() {
+            isMiddlescroll = !isMiddlescroll;
+            document.getElementById('rhythm-hud').style.display = isMiddlescroll ? 'none' : 'flex';
+            document.getElementById('middle-label').innerText = isMiddlescroll ? 'on' : 'off';
+        }
+
+        function playSynthBeep(lane) {
+            if (!audioPlayer.paused && audioPlayer.src) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(laneFreqs[lane], audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.14);
+            } catch(e) {}
+        }
+
+        function toggleRhythmGame() {
+            rhythmRunning = !rhythmRunning;
+            const btn = document.getElementById('rhythm-start-btn');
+            if (rhythmRunning) {
+                rhythmNotes = [];
+                document.getElementById('notes-layer').innerHTML = '';
+                rhythmScore = 0; rhythmCombo = 0;
+                updateRhythmHud('jamming! :3', '#ffb3c6');
+                btn.innerText = '⏹ stop game';
+                if (audioPlayer.src && audioPlayer.paused) audioPlayer.play().catch(() => {});
+                lastFrameTime = performance.now();
+                lastSpawnTime = lastFrameTime;
+                requestAnimationFrame(rhythmLoop);
+            } else {
+                btn.innerText = '▶ start game :3';
+                updateRhythmHud('paused~ owo', '#e0bbe4');
+            }
+        }
+
+        function updateRhythmHud(text, color) {
+            const j = document.getElementById('rhythm-judge');
+            j.innerText = text;
+            j.style.color = color;
+            document.getElementById('rhythm-score').innerText = rhythmScore;
+            document.getElementById('rhythm-combo').innerText = rhythmCombo;
+            if (rhythmCombo > rhythmMax) rhythmMax = rhythmCombo;
+            document.getElementById('rhythm-max').innerText = rhythmMax;
+        }
+
+        function rhythmLoop(now) {
+            if (!rhythmRunning) return;
+            const dt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+
+            const diff = document.getElementById('rhythm-diff').value;
+            const speed = diff === 'easy' ? 230 : diff === 'hard' ? 430 : 320;
+            const spawnMs = diff === 'easy' ? 620 : diff === 'hard' ? 290 : 440;
+
+            if (now - lastSpawnTime >= spawnMs) {
+                lastSpawnTime = now;
+                const lane = Math.floor(Math.random() * 4);
+                const el = document.createElement('div');
+                el.className = `note-arrow note-${lane}`;
+                el.innerText = laneArrows[lane];
+                document.getElementById('notes-layer').appendChild(el);
+                rhythmNotes.push({ lane, y: isDownscroll ? -50 : 420, el });
+
+                if (diff === 'hard' && Math.random() < 0.25) {
+                    const lane2 = (lane + 2) % 4;
+                    const el2 = document.createElement('div');
+                    el2.className = `note-arrow note-${lane2}`;
+                    el2.innerText = laneArrows[lane2];
+                    document.getElementById('notes-layer').appendChild(el2);
+                    rhythmNotes.push({ lane: lane2, y: isDownscroll ? -50 : 420, el: el2 });
+                }
+
+                beatStep++;
+                if (beatStep % 2 === 0) {
+                    const av = document.getElementById('rhythm-avatar');
+                    av.classList.add('bop');
+                    setTimeout(() => av.classList.remove('bop'), 110);
+                }
+            }
+
+            const targetY = isDownscroll ? 350 : 18;
+            for (let i = rhythmNotes.length - 1; i >= 0; i--) {
+                const n = rhythmNotes[i];
+                n.y += (isDownscroll ? 1 : -1) * speed * dt;
+                n.el.style.top = n.y + 'px';
+
+                const missed = isDownscroll ? (n.y > targetY + 55) : (n.y < targetY - 55);
+                if (missed) {
+                    n.el.remove();
+                    rhythmNotes.splice(i, 1);
+                    rhythmCombo = 0;
+                    updateRhythmHud('miss! >_<', '#ff6b6b');
+                }
+            }
+
+            requestAnimationFrame(rhythmLoop);
+        }
+
+        function hitLane(lane) {
+            const rec = document.getElementById(`rec-${lane}`);
+            rec.classList.add('pressed');
+            setTimeout(() => rec.classList.remove('pressed'), 90);
+            playSynthBeep(lane);
+
+            if (!rhythmRunning) return;
+            const targetY = isDownscroll ? 350 : 18;
+            let bestIdx = -1, bestDist = 999;
+
+            for (let i = 0; i < rhythmNotes.length; i++) {
+                if (rhythmNotes[i].lane !== lane) continue;
+                const dist = Math.abs(rhythmNotes[i].y - targetY);
+                if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+            }
+
+            if (bestIdx !== -1 && bestDist <= 55) {
+                rhythmNotes[bestIdx].el.remove();
+                rhythmNotes.splice(bestIdx, 1);
+                rhythmCombo++;
+                if (bestDist <= 22) {
+                    rhythmScore += 350;
+                    updateRhythmHud('sick!! ✨ :3', '#7ae582');
+                } else {
+                    rhythmScore += 200;
+                    updateRhythmHud('good! owo', '#72efdd');
+                }
+            }
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if (document.activeElement.tagName === 'INPUT') return;
+            const keyMap = { 'd': 0, 'arrowleft': 0, 'f': 1, 'arrowdown': 1, 'j': 2, 'arrowup': 2, 'k': 3, 'arrowright': 3 };
+            const lane = keyMap[e.key.toLowerCase()];
+            if (lane !== undefined && document.getElementById('fnf-card').classList.contains('active')) {
+                e.preventDefault();
+                hitLane(lane);
+            }
         });
     </script>
 </body>
